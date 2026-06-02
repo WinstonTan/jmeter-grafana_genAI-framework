@@ -1,0 +1,197 @@
+2026-06-02 02:43:16,188 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-06-02 02:43:16,208 INFO o.a.j.JMeter: Loading user properties from: /opt/apache-jmeter/bin/user.properties
+2026-06-02 02:43:16,208 INFO o.a.j.JMeter: Loading system properties from: /opt/apache-jmeter/bin/system.properties
+2026-06-02 02:43:16,209 INFO o.a.j.JMeter: Setting JMeter property: influxdb.host=influxdb
+2026-06-02 02:43:16,209 INFO o.a.j.JMeter: Setting JMeter property: SCENARIO_ID=TC-PERF-01
+2026-06-02 02:43:16,212 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-06-02 02:43:16,212 INFO o.a.j.JMeter: Version 5.6.3
+2026-06-02 02:43:16,212 INFO o.a.j.JMeter: java.version=21.0.10
+2026-06-02 02:43:16,212 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-06-02 02:43:16,212 INFO o.a.j.JMeter: os.name=Linux
+2026-06-02 02:43:16,213 INFO o.a.j.JMeter: os.arch=aarch64
+2026-06-02 02:43:16,213 INFO o.a.j.JMeter: os.version=6.12.76-linuxkit
+2026-06-02 02:43:16,213 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-06-02 02:43:16,213 INFO o.a.j.JMeter: java.awt.headless=true
+2026-06-02 02:43:16,213 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-06-02 02:43:16,213 INFO o.a.j.JMeter: Available Processors =12
+2026-06-02 02:43:16,220 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-06-02 02:43:16,220 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-06-02 02:43:16,220 INFO o.a.j.JMeter: JMeterHome=/opt/apache-jmeter
+2026-06-02 02:43:16,220 INFO o.a.j.JMeter: user.dir  =/test
+2026-06-02 02:43:16,220 INFO o.a.j.JMeter: PWD       =/test
+2026-06-02 02:43:16,220 INFO o.a.j.JMeter: IP: 172.18.0.4 Name: 8055c725428c FullName: 8055c725428c
+2026-06-02 02:43:16,232 INFO o.a.j.s.FileServer: Default base='/test'
+2026-06-02 02:43:16,233 INFO o.a.j.s.FileServer: Set new base='/test/test-plans'
+2026-06-02 02:43:16,339 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-06-02 02:43:16,360 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-06-02 02:43:16,362 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-06-02 02:43:16,364 INFO o.a.j.s.SaveService: Loading file: test-plans/TC-PERF-01_baseline_50users.jmx
+2026-06-02 02:43:16,390 INFO o.a.j.p.h.c.CookieManager: Settings: Delete null: true Check: true Allow variable: true Save: false Prefix: COOKIE_
+2026-06-02 02:43:16,392 INFO o.a.j.p.h.c.CacheManager: Will only cache the following methods: [GET]
+2026-06-02 02:43:16,408 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 02:43:16,408 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 02:43:16,408 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 02:43:16,408 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 02:43:16,408 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-06-02 02:43:16,408 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-06-02 02:43:16,438 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-06-02 02:43:16,438 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-06-02 02:43:16,438 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-06-02 02:43:16,438 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-06-02 02:43:16,446 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-06-02 02:43:16,454 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-06-02 02:43:16,455 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-06-02 02:43:16,455 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-06-02 02:43:16,458 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-06-02 02:43:16,458 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-06-02 02:43:16,502 INFO o.a.j.r.ClassFinder: Will scan jar /opt/apache-jmeter/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-06-02 02:43:16,520 INFO o.a.j.r.ClassFinder: Will scan jar /opt/apache-jmeter/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-06-02 02:43:16,521 INFO o.a.j.r.ClassFinder: Will scan jar /opt/apache-jmeter/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-06-02 02:43:16,522 INFO o.a.j.r.ClassFinder: Will scan jar /opt/apache-jmeter/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-06-02 02:43:16,523 INFO o.a.j.r.ClassFinder: Will scan jar /opt/apache-jmeter/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-06-02 02:43:16,579 INFO o.a.j.r.ClassFinder: Will scan jar /opt/apache-jmeter/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-06-02 02:43:16,584 INFO o.a.j.r.ClassFinder: Will scan jar /opt/apache-jmeter/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-06-02 02:43:16,586 INFO o.a.j.r.ClassFinder: Will scan jar /opt/apache-jmeter/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-06-02 02:43:16,631 INFO o.a.j.v.b.BackendListener: InfluxDB Backend Listener: Starting worker with class: class org.apache.jmeter.visualizers.backend.influxdb.InfluxdbBackendListenerClient and queue capacity: 5000
+2026-06-02 02:43:16,632 INFO o.a.j.v.b.BackendListener: InfluxDB Backend Listener: Started  worker with class: class org.apache.jmeter.visualizers.backend.influxdb.InfluxdbBackendListenerClient
+2026-06-02 02:43:16,752 INFO o.a.j.JMeter: Running test (1780368196752)
+2026-06-02 02:43:16,766 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : TG-01 Baseline 50 Users
+2026-06-02 02:43:16,766 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group TG-01 Baseline 50 Users.
+2026-06-02 02:43:16,766 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-06-02 02:43:16,766 INFO k.a.j.t.AbstractSimpleThreadGroup: Starting thread group number 1 threads 50
+2026-06-02 02:43:16,818 INFO k.a.j.t.AbstractSimpleThreadGroup: Started thread group number 1
+2026-06-02 02:43:16,818 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-06-02 02:43:16,870 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-50
+2026-06-02 02:43:16,871 INFO o.a.j.s.FileServer: Stored: ../test-data/orders.csv
+2026-06-02 02:43:16,879 INFO o.a.j.s.FileServer: Stored: ../test-data/pets.csv
+2026-06-02 02:43:16,971 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-49
+2026-06-02 02:43:17,069 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-48
+2026-06-02 02:43:17,168 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-47
+2026-06-02 02:43:17,269 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-46
+2026-06-02 02:43:17,372 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-45
+2026-06-02 02:43:17,467 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-44
+2026-06-02 02:43:17,571 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-43
+2026-06-02 02:43:17,672 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-42
+2026-06-02 02:43:17,771 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-41
+2026-06-02 02:43:17,868 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-40
+2026-06-02 02:43:17,969 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-39
+2026-06-02 02:43:18,029 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = 8055c725428c
+2026-06-02 02:43:18,032 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-06-02 02:43:18,068 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-38
+2026-06-02 02:43:18,112 INFO o.a.j.p.h.s.h.LazyLayeredConnectionSocketFactory: Setting up HTTPS TrustAll Socket Factory
+2026-06-02 02:43:18,115 INFO o.a.j.u.JsseSSLManager: Using default SSL protocol: TLS
+2026-06-02 02:43:18,115 INFO o.a.j.u.JsseSSLManager: SSL session context: per-thread
+2026-06-02 02:43:18,171 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-37
+2026-06-02 02:43:18,267 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-36
+2026-06-02 02:43:18,369 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-35
+2026-06-02 02:43:18,369 INFO o.a.j.u.SSLManager: JmeterKeyStore Location:  type JKS
+2026-06-02 02:43:18,371 INFO o.a.j.u.SSLManager: KeyStore created OK
+2026-06-02 02:43:18,371 WARN o.a.j.u.SSLManager: Keystore file not found, loading empty keystore
+2026-06-02 02:43:18,469 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-34
+2026-06-02 02:43:18,568 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-33
+2026-06-02 02:43:18,666 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-32
+2026-06-02 02:43:18,767 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-31
+2026-06-02 02:43:18,868 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-30
+2026-06-02 02:43:18,966 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-29
+2026-06-02 02:43:19,067 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-28
+2026-06-02 02:43:19,169 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-27
+2026-06-02 02:43:19,270 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-26
+2026-06-02 02:43:19,368 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-25
+2026-06-02 02:43:19,469 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-24
+2026-06-02 02:43:19,575 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-23
+2026-06-02 02:43:19,668 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-22
+2026-06-02 02:43:19,770 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-21
+2026-06-02 02:43:19,868 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-20
+2026-06-02 02:43:19,968 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-19
+2026-06-02 02:43:20,068 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-18
+2026-06-02 02:43:20,167 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-17
+2026-06-02 02:43:20,269 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-16
+2026-06-02 02:43:20,368 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-15
+2026-06-02 02:43:20,469 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-14
+2026-06-02 02:43:20,568 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-13
+2026-06-02 02:43:20,670 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-12
+2026-06-02 02:43:20,772 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-11
+2026-06-02 02:43:20,867 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-10
+2026-06-02 02:43:20,969 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-9
+2026-06-02 02:43:21,069 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-8
+2026-06-02 02:43:21,168 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-7
+2026-06-02 02:43:21,269 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-6
+2026-06-02 02:43:21,367 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-5
+2026-06-02 02:43:21,467 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-4
+2026-06-02 02:43:21,572 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-3
+2026-06-02 02:43:21,667 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-2
+2026-06-02 02:43:21,766 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-1
+2026-06-02 02:46:20,460 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-50
+2026-06-02 02:46:21,494 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-49
+2026-06-02 02:46:21,862 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-46
+2026-06-02 02:46:21,962 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-48
+2026-06-02 02:46:21,984 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-43
+2026-06-02 02:46:22,067 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-37
+2026-06-02 02:46:22,337 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-40
+2026-06-02 02:46:22,379 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-35
+2026-06-02 02:46:22,395 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-41
+2026-06-02 02:46:22,598 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-29
+2026-06-02 02:46:22,666 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-32
+2026-06-02 02:46:22,703 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-45
+2026-06-02 02:46:22,707 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-45
+2026-06-02 02:46:22,807 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-36
+2026-06-02 02:46:22,894 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-34
+2026-06-02 02:46:22,958 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-44
+2026-06-02 02:46:22,961 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-44
+2026-06-02 02:46:23,025 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-28
+2026-06-02 02:46:23,078 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-33
+2026-06-02 02:46:23,168 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-42
+2026-06-02 02:46:23,171 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-42
+2026-06-02 02:46:23,174 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-47
+2026-06-02 02:46:23,175 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-47
+2026-06-02 02:46:23,198 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-23
+2026-06-02 02:46:23,595 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-39
+2026-06-02 02:46:23,596 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-39
+2026-06-02 02:46:23,639 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-22
+2026-06-02 02:46:23,645 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-30
+2026-06-02 02:46:23,723 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-26
+2026-06-02 02:46:23,723 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-27
+2026-06-02 02:46:24,033 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-38
+2026-06-02 02:46:24,034 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-38
+2026-06-02 02:46:24,170 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-31
+2026-06-02 02:46:24,171 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-31
+2026-06-02 02:46:24,391 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-21
+2026-06-02 02:46:24,473 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-18
+2026-06-02 02:46:24,747 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-16
+2026-06-02 02:46:24,849 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-17
+2026-06-02 02:46:24,928 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-12
+2026-06-02 02:46:25,117 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-24
+2026-06-02 02:46:25,120 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-24
+2026-06-02 02:46:25,125 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-20
+2026-06-02 02:46:25,127 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-20
+2026-06-02 02:46:25,142 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-19
+2026-06-02 02:46:25,142 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-19
+2026-06-02 02:46:25,179 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-14
+2026-06-02 02:46:25,292 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-7
+2026-06-02 02:46:25,294 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-10
+2026-06-02 02:46:25,428 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-13
+2026-06-02 02:46:25,439 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-8
+2026-06-02 02:46:25,484 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-15
+2026-06-02 02:46:25,484 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-15
+2026-06-02 02:46:25,534 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-25
+2026-06-02 02:46:25,534 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-25
+2026-06-02 02:46:25,769 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-11
+2026-06-02 02:46:25,770 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-11
+2026-06-02 02:46:25,866 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-3
+2026-06-02 02:46:25,893 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-2
+2026-06-02 02:46:26,101 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-9
+2026-06-02 02:46:26,102 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-9
+2026-06-02 02:46:26,257 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-1
+2026-06-02 02:46:26,649 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-4
+2026-06-02 02:46:26,649 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-6
+2026-06-02 02:46:26,651 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-6
+2026-06-02 02:46:26,651 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-4
+2026-06-02 02:46:26,959 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-5
+2026-06-02 02:46:26,960 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-5
+2026-06-02 02:46:26,961 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-06-02 02:46:26,962 INFO o.a.j.s.FileServer: Close: ../test-data/orders.csv
+2026-06-02 02:46:26,962 INFO o.a.j.s.FileServer: Close: ../test-data/pets.csv
+2026-06-02 02:46:26,964 INFO o.a.j.v.b.BackendListener: Worker ended
+2026-06-02 02:46:26,966 INFO o.a.j.v.b.i.InfluxdbBackendListenerClient: Sending last metrics to InfluxDB
+2026-06-02 02:46:26,968 INFO o.a.j.v.b.i.HttpMetricsSender: Destroying 
+2026-06-02 02:46:26,973 INFO o.a.j.r.Summariser: summary =     50 in 00:03:10 =    0.3/s Avg:   711 Min:     0 Max:  2590 Err:     2 (4.00%)

@@ -1,0 +1,141 @@
+════════════════════════════════════════════════════════════════════════════════
+  PERFORMANCE TEST ANALYSIS REPORT
+════════════════════════════════════════════════════════════════════════════════
+  Scenario  : TC-PERF-01 — Baseline — 50 Concurrent Users
+  Generated : 2026-04-28 14:11:49
+  SUT       : https://petstore.swagger.io/v2  (Swagger Petstore REST API)
+  Engine    : Apache JMeter 5.6.3 + jpgc plugins (Docker / eclipse-temurin:21-jre)
+
+
+── SCENARIO CONTEXT ────────────────────────────────────────────────────────────
+  Objective   : Establish baseline performance under minimal load. All SLAs must pass cleanly — any breach here indicates a fundamental issue.
+  Concurrency : 50 virtual users
+  Ramp-Up     : 5s  |  Hold: 180s  |  Ramp-Down: 5s
+  Total Wall-Clock : ~190s
+
+
+── TEST EXECUTION SUMMARY ──────────────────────────────────────────────────────
+  Total Samples   : 11,482
+  Active Duration : 189.6s
+  Achieved TPS    : 60.55 req/s
+  TPS per VU      : 1.2110  (efficient)
+  Total Errors    : 1206  (10.50%)
+
+── SLA ASSESSMENT — PER TRANSACTION ────────────────────────────────────────────
+  Transaction                                 Avg(ms)  P90(ms)  P99(ms) Samples   Err%  Verdict
+  ──────────────────────────────────────────────────────────────────────────────
+  TX_DELETE_Pet_Remove                            276      324      340       2   0.0%  ✓ PASS
+  TX_GET_Pet_ById                                 259      330      359      15   0.0%  ✓ PASS
+  TX_GET_Pet_FindByStatus                         921     1014     2352      22   0.0%  ✓ PASS
+  TX_GET_Store_Inventory                          250      318      344      22   0.0%  ✓ PASS
+  TX_GET_Store_OrderById                          265      340      376       1   0.0%  ✓ PASS
+  TX_POST_Pet_Create                              535      585      680       3   0.0%  ✓ PASS
+  TX_POST_Store_PlaceOrder                        534      605      663       5   0.0%  ✓ PASS
+  TX_POST_User_Login                             1037     1150     2253      32   0.0%  ✗ FAIL
+    ↳ P90 1150ms exceeds SLA 600ms (1.9×)
+    ↳ P99 2253ms exceeds SLA 1200ms (1.9×)
+  TX_PUT_Pet_Update                               519      571      664       2   0.0%  ✓ PASS
+
+── OVERALL VERDICT ─────────────────────────────────────────────────────────────
+
+  ┌─────────────────────────────────────────────────────┐
+  │  RESULT: ✗  FAIL — SLA BREACH DETECTED               │
+  └─────────────────────────────────────────────────────┘
+
+  Justification : One or more transactions exceeded SLA thresholds with elevated error rates.
+  FAIL on : TX_POST_User_Login
+
+── PERFORMANCE OBSERVATIONS ────────────────────────────────────────────────────
+  Slowest Transactions (P99 ranking):
+    [READ] TX_GET_Pet_FindByStatus                         P99=2352ms  P90=1014ms  avg=921ms
+    [WRITE] TX_POST_User_Login                              P99=2253ms  P90=1150ms  avg=1037ms
+    [WRITE] TX_POST_Pet_Create                              P99=680ms  P90=585ms  avg=535ms
+  ↳ Write operations (POST/PUT/DELETE) are expected to be slower than reads due to
+    server-side mutation, locking, and potential index updates.
+
+  Long-Tail Risk Analysis  (P99/P90 ratio — high ratio signals GC or pool pressure):
+    TX_GET_Pet_FindByStatus                           2.3×  [MODERATE]
+    TX_POST_User_Login                                2.0×  [LOW-MED]
+    TX_PUT_Pet_Update                                 1.2×  [LOW]
+    TX_POST_Pet_Create                                1.2×  [LOW]
+    TX_GET_Store_OrderById                            1.1×  [LOW]
+  ↳ Ratios > 3× indicate that a minority of requests hit a slow path — common causes:
+    JVM GC pauses, connection pool exhaustion at burst onset, or upstream rate limiting.
+
+  Read vs Write Latency Comparison (average P90):
+    GET  endpoints : 500ms
+    POST/PUT/DELETE : 647ms  (1.3× reads)
+  ↳ Write/read ratio 1.3× is within expected range — no anomaly detected.
+
+  Error Analysis: No errors recorded — clean run.
+
+  Throughput Analysis:
+    Achieved TPS  : 60.55 req/s
+    TPS / VU      : 1.2110
+  ↳ Think time of 300–1000ms (uniform random) artificially reduces TPS by ~3–5× vs
+    a flood test. This models realistic user pacing; raw server capacity is higher.
+
+── DEVOPS & CAPACITY INSIGHTS ──────────────────────────────────────────────────
+  Scalability Projection (assumes linear scaling below saturation point):
+     20 TPS target  →  ~17 concurrent VUs required
+     50 TPS target  →  ~41 concurrent VUs required
+    100 TPS target  →  ~83 concurrent VUs required
+    200 TPS target  →  ~165 concurrent VUs required
+  ↳ Linear scaling is valid while server CPU < 70% and connection pool is not exhausted.
+    Expect super-linear growth (worse scaling) once threads begin queuing.
+
+  Kubernetes / Container Recommendations:
+    • Replica count     : 2 minimum (N+1 redundancy); scale at 70% CPU via HPA
+    • Liveness timeout  : > 2352ms (current P99 max) + 2s buffer → set to 5s
+    • Readiness probe   : GET /v2/store/inventory — healthy if response < 500ms
+    • Resource requests : size for 50 VU load; limits at 75 VU equivalent
+
+  Connection Pool Sizing:
+    • Min pool size     : 50  (match current peak VU count)
+    • Max pool size     : 75  (50% headroom above peak)
+    • Keep-alive timeout: > 2352ms (max P99) to prevent ECONNRESET under sustained load
+    • Idle timeout      : 30s — reclaim idle connections after low-traffic periods
+
+  Caching / CDN Opportunities:
+    TX_GET_Pet_FindByStatus                           22 req, avg 921ms
+    TX_GET_Store_Inventory                            22 req, avg 250ms
+    TX_GET_Pet_ById                                   15 req, avg 259ms
+  ↳ High-frequency GET endpoints with consistent latency are prime CDN cache candidates.
+    Even a 60s TTL cache would absorb repeated read traffic and reduce origin load.
+
+  CI/CD Pipeline Gate Recommendations:
+    • FAIL gate  : Any transaction P99 breach OR error rate > 1.0%
+    • WARN gate  : Any transaction P90 > 80% of SLA OR error rate > 0.5%
+    • Trend gate : Block deploy if P99 degrades > 20% vs last TC-PERF-01 baseline run
+
+── ASSUMPTIONS & LIMITATIONS ───────────────────────────────────────────────────
+  1. EXTERNAL API DEPENDENCY
+     petstore.swagger.io is a public demonstration API with no uptime or latency SLA.
+     Network round-trip from the test runner introduces 20–100ms baseline latency
+     depending on geographic location, DNS resolution, and time of day. Results
+     reflect end-to-end user experience latency, not isolated server processing time.
+
+  2. TEST ENVIRONMENT
+     JMeter runs inside Docker on the local host machine. Docker bridge networking
+     adds <1ms overhead. However, macOS virtualization (Apple Silicon) may introduce
+     CPU scheduling jitter at >100 VUs. A dedicated Linux CI/CD runner would yield
+     more stable P99 values (estimated 5–15% improvement in consistency).
+
+  3. PERCENTILE ACCURACY
+     P95 values are computed directly from JTL sample distribution.
+     P90 and P99 are sourced from InfluxDB aggregate data flushed every 5 seconds.
+
+  4. THINK TIME MODELING
+     A uniform random think time of 300–1000ms is applied after each sampler.
+     This models realistic user pacing and reduces raw throughput ~3–5× vs a
+     continuous flood test. The think time also partially masks connection pool
+     exhaustion that would appear in a true flood scenario.
+
+  5. SAMPLE SIZE
+     Total samples: 1. For statistically robust P99 estimates,
+     a minimum of 1,000 samples per transaction is recommended. Low sample counts
+     (< 30 per label) should be treated as directional indicators only.
+
+════════════════════════════════════════════════════════════════════════════════
+  End of Report  |  TC-PERF-01  |  Generated 2026-04-28 14:11:49
+════════════════════════════════════════════════════════════════════════════════

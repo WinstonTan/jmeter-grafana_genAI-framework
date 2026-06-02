@@ -1,0 +1,59 @@
+services:
+  # ── InfluxDB 1.8 (JMeter's built-in BackendListener uses InfluxDB v1 API) ──
+  influxdb:
+    image: influxdb:1.8
+    container_name: influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - INFLUXDB_DB=jmeter
+      - INFLUXDB_HTTP_AUTH_ENABLED=false
+    volumes:
+      - influxdb-data:/var/lib/influxdb
+    healthcheck:
+      test: ["CMD", "influx", "-execute", "SHOW DATABASES"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── Grafana with pre-configured datasource + dashboard ──
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+    volumes:
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning
+      - ./docker/grafana/dashboards:/var/lib/grafana/dashboards
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      influxdb:
+        condition: service_healthy
+
+  # ── JMeter (run on demand via docker compose run) ──
+  jmeter:
+    build:
+      context: ./docker/jmeter
+      dockerfile: Dockerfile
+    container_name: jmeter
+    working_dir: /test
+    volumes:
+      - ./test-plans:/test/test-plans:ro
+      - ./test-data:/test/test-data:ro
+      - ./results:/test/results
+    depends_on:
+      influxdb:
+        condition: service_healthy
+    # No default command — use: docker compose run jmeter <args>
+    # Example: docker compose run jmeter -n -t test-plans/TC-PERF-01_baseline_50users.jmx -l results/results.jtl
+    profiles:
+      - test
+
+volumes:
+  influxdb-data:
+  grafana-data:

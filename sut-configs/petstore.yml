@@ -1,0 +1,732 @@
+version: 1
+
+contract:
+  type: sut-config
+  purpose: reverse-engineered from existing JMX plans for transformation and regeneration
+  source_of_truth:
+    jmx_files:
+      - test-plans/TC-PERF-01_baseline_50users.jmx
+      - test-plans/TC-PERF-02_load_100users.jmx
+      - test-plans/TC-PERF-03_spike_100users.jmx
+    notes:
+      - Mirrors the currently runnable JMX behavior rather than only the instruction documents.
+      - Includes enough shared defaults and scenario overrides to regenerate the three existing plans.
+
+sut:
+  id: petstore
+  name: Swagger Petstore
+  display_name: Petstore API
+  kind: rest-api
+  source: reverse-engineered-from-jmx
+  connection:
+    base_url: "https://petstore.swagger.io"
+    host: petstore.swagger.io
+    protocol: https
+    port: 443
+    base_path: /v2
+  documentation:
+    homepage: "https://petstore.swagger.io/"
+    openapi_url: "https://petstore.swagger.io/v2/swagger.json"
+  metrics:
+    application_tag_template: "petstore-${SCENARIO_ID}"
+    measurement: jmeter
+
+generation:
+  source_test_plans:
+    - test-plans/TC-PERF-01_baseline_50users.jmx
+    - test-plans/TC-PERF-02_load_100users.jmx
+    - test-plans/TC-PERF-03_spike_100users.jmx
+  output_templates:
+    jmx: "test-plans/${scenario.output_file}"
+    results_dir: "results/${SCENARIO_ID}"
+    report_dir: "reports/${SCENARIO_ID}"
+
+plan:
+  jmeter_version: 5.6.3
+  functional_mode: false
+  serialize_threadgroups: false
+  testplan_name_template: "Petstore API - ${scenario.display_name}"
+  on_sample_error: continue
+  variables:
+    BASE_URL: petstore.swagger.io
+    PROTOCOL: https
+    PORT: 443
+    SCENARIO_ID_property: scenario.id
+
+http_defaults:
+  domain: "${BASE_URL}"
+  port: "${PORT}"
+  protocol: "${PROTOCOL}"
+  path: /v2
+  connect_timeout_ms: 5000
+  response_timeout_ms: 10000
+  implementation: ""
+
+headers:
+  - name: Content-Type
+    value: application/json
+  - name: Accept
+    value: application/json
+
+cookie_manager:
+  clear_each_iteration: false
+  controlled_by_thread_group: false
+
+cache_manager:
+  clear_each_iteration: true
+  use_expires: true
+  controlled_by_thread: false
+
+data_sources:
+  - id: pet_ids
+    testname: CSV Pet IDs
+    type: csv
+    file: ../test-data/pets.csv
+    variable_names: petId
+    delimiter: ","
+    quoted_data: false
+    recycle_on_eof: true
+    stop_thread_on_eof: false
+    share_mode: shareMode.all
+    encoding: UTF-8
+    ignore_first_line: false
+  - id: order_ids
+    testname: CSV Order IDs
+    type: csv
+    file: ../test-data/orders.csv
+    variable_names: orderId
+    delimiter: ","
+    quoted_data: false
+    recycle_on_eof: true
+    stop_thread_on_eof: false
+    share_mode: shareMode.all
+    encoding: UTF-8
+    ignore_first_line: false
+
+listeners:
+  debug:
+    type: view_results_tree
+    filename: "results/${SCENARIO_ID}/debug.jtl"
+  summary:
+    type: summary_report
+    filename: "results/${SCENARIO_ID}/summary.csv"
+  aggregate:
+    type: aggregate_report
+    filename: "results/${SCENARIO_ID}/aggregate.csv"
+  response_times:
+    type: response_times_over_time
+    filename: "results/${SCENARIO_ID}/response-times.jtl"
+    interval_grouping_ms: 500
+  active_threads:
+    type: active_threads_over_time
+    filename: "results/${SCENARIO_ID}/active-threads.jtl"
+    interval_grouping_ms: 500
+  tps:
+    type: transactions_per_second
+    filename: "results/${SCENARIO_ID}/tps.jtl"
+    interval_grouping_ms: 1000
+  response_codes:
+    type: response_codes_per_second
+    filename: "results/${SCENARIO_ID}/response-codes.jtl"
+    scenarios:
+      - TC-PERF-03
+  synthesis:
+    type: synthesis_report
+    filename: "results/${SCENARIO_ID}/synthesis.csv"
+    interval_grouping_ms: 500
+
+backend_listener:
+  enabled: true
+  type: influxdb
+  classname: org.apache.jmeter.visualizers.backend.influxdb.InfluxdbBackendListenerClient
+  arguments:
+    influxdbMetricsSender: org.apache.jmeter.visualizers.backend.influxdb.HttpMetricsSender
+    influxdbUrl: "http://${__P(influxdb.host,localhost)}:8086/write?db=jmeter"
+    application: "petstore-${SCENARIO_ID}"
+    measurement: jmeter
+    summaryOnly: false
+    samplersRegex: ".*"
+    percentiles: "90;95;99"
+    testTitle: "Test name"
+    eventTags: ""
+
+traffic_groups:
+  - id: reads
+    testname: 65% Read Operations
+    controller_type: throughput
+    percent: 65.0
+  - id: creates
+    testname: 20% Create Operations
+    controller_type: throughput
+    percent: 20.0
+  - id: updates
+    testname: 10% Update Operations
+    controller_type: throughput
+    percent: 10.0
+  - id: deletes
+    testname: 5% Delete Operations
+    controller_type: throughput
+    percent: 5.0
+
+transactions:
+  login_user:
+    transaction_name: TX_POST_User_Login
+    always_run_before_groups: true
+    sampler:
+      testname: "POST /v2/user/login"
+      method: GET
+      path: /v2/user/login
+      query_params:
+        username: testuser
+        password: abc123
+    assertions:
+      response_codes:
+        normal: [200]
+        spike: [200, 429, 503]
+      duration_ms:
+        baseline: 3000
+        load: 3000
+        spike: 3000
+    timers:
+      baseline:
+        constant_ms: 500
+        random_max_ms: 1000
+      load:
+        constant_ms: 300
+        random_max_ms: 700
+      spike:
+        constant_ms: 300
+        random_max_ms: 700
+
+  get_store_inventory:
+    transaction_name: TX_GET_Store_Inventory
+    sampler:
+      testname: "GET /v2/store/inventory"
+      method: GET
+      path: /v2/store/inventory
+    assertions:
+      response_codes:
+        normal: [200]
+        spike: [200, 429, 503]
+      duration_ms:
+        baseline: 2000
+        load: 2000
+        spike: 3000
+    timers:
+      baseline:
+        constant_ms: 500
+        random_max_ms: 1000
+      load:
+        constant_ms: 300
+        random_max_ms: 700
+      spike:
+        constant_ms: 300
+        random_max_ms: 700
+
+  get_pet_find_by_status_available:
+    transaction_name: TX_GET_Pet_FindByStatus_Available
+    scenario_aliases:
+      TC-PERF-01: TX_GET_Pet_FindByStatus
+    sampler:
+      testname: "GET /v2/pet/findByStatus?status=available"
+      method: GET
+      path: /v2/pet/findByStatus
+      query_params:
+        status: available
+    assertions:
+      response_codes:
+        normal: [200]
+        spike: [200, 429, 503]
+      duration_ms:
+        baseline: 3000
+        load: 3000
+        spike: 3000
+    timers:
+      baseline:
+        constant_ms: 500
+        random_max_ms: 1000
+      load:
+        constant_ms: 300
+        random_max_ms: 700
+      spike:
+        constant_ms: 300
+        random_max_ms: 700
+
+  get_pet_find_by_status_pending:
+    transaction_name: TX_GET_Pet_FindByStatus_Pending
+    scenarios:
+      - TC-PERF-02
+      - TC-PERF-03
+    sampler:
+      testname: "GET /v2/pet/findByStatus?status=pending"
+      method: GET
+      path: /v2/pet/findByStatus
+      query_params:
+        status: pending
+    assertions:
+      response_codes:
+        normal: [200]
+        spike: [200, 429, 503]
+      duration_ms:
+        load: 3000
+        spike: 3000
+    timers:
+      load:
+        constant_ms: 300
+        random_max_ms: 700
+      spike:
+        constant_ms: 300
+        random_max_ms: 700
+
+  get_pet_by_id:
+    transaction_name: TX_GET_Pet_ById
+    sampler:
+      testname: "GET /v2/pet/{petId}"
+      method: GET
+      path: "/v2/pet/${petId}"
+      data_dependencies:
+        - pet_ids
+    assertions:
+      response_codes:
+        normal: [200]
+        spike: [200, 429, 503]
+      duration_ms:
+        baseline: 2000
+        load: 2000
+        spike: 3000
+      json_paths:
+        - name: pet.id exists
+          path: $.id
+          expect_null: false
+    timers:
+      baseline:
+        constant_ms: 500
+        random_max_ms: 1000
+      load:
+        constant_ms: 300
+        random_max_ms: 700
+      spike:
+        constant_ms: 300
+        random_max_ms: 700
+
+  get_store_order_by_id:
+    transaction_name: TX_GET_Store_OrderById
+    sampler:
+      testname: "GET /v2/store/order/{orderId}"
+      method: GET
+      path: "/v2/store/order/${orderId}"
+      data_dependencies:
+        - order_ids
+    assertions:
+      response_codes:
+        normal: [200]
+        spike: [200, 429, 503]
+      duration_ms:
+        baseline: 2000
+        load: 2000
+        spike: 3000
+    timers:
+      baseline:
+        constant_ms: 500
+        random_max_ms: 1000
+      load:
+        constant_ms: 300
+        random_max_ms: 700
+      spike:
+        constant_ms: 300
+        random_max_ms: 700
+
+  post_pet_create:
+    transaction_name: TX_POST_Pet_Create
+    sampler:
+      testname: "POST /v2/pet"
+      method: POST
+      path: /v2/pet
+      post_body_raw: true
+      payloads:
+        baseline: |
+          {
+            "id": ${__Random(10000,99999,)},
+            "category": { "id": ${__Random(1,5,)}, "name": "Category-${__threadNum}" },
+            "name": "doggie-${__threadNum}-${__Random(1,999,)}",
+            "photoUrls": ["https://example.com/pet-${__threadNum}.jpg"],
+            "tags": [{ "id": ${__threadNum}, "name": "tag-${__threadNum}" }],
+            "status": "available"
+          }
+        load: |
+          {
+            "id": ${__Random(10000,99999,)},
+            "category": { "id": ${__Random(1,5,)}, "name": "Category-${__threadNum}" },
+            "name": "load-pet-${__threadNum}-${__Random(1,999,)}",
+            "photoUrls": ["https://example.com/pet-${__threadNum}.jpg"],
+            "tags": [{ "id": ${__threadNum}, "name": "tag-${__threadNum}" }],
+            "status": "available"
+          }
+        spike: |
+          {
+            "id": ${__Random(10000,99999,)},
+            "category": { "id": ${__Random(1,5,)}, "name": "Category-${__threadNum}" },
+            "name": "spike-pet-${__threadNum}-${__Random(1,999,)}",
+            "photoUrls": ["https://example.com/pet-${__threadNum}.jpg"],
+            "tags": [{ "id": ${__threadNum}, "name": "tag-${__threadNum}" }],
+            "status": "available"
+          }
+      extractors:
+        - type: json
+          testname: Extract createdPetId
+          variable: createdPetId
+          json_path: $.id
+          match_no: 1
+          default: -1
+    assertions:
+      response_codes:
+        normal: [200]
+        spike: [200, 429, 503]
+      duration_ms:
+        baseline: 5000
+        load: 5000
+        spike: 5000
+    timers:
+      baseline:
+        constant_ms: 500
+        random_max_ms: 1000
+      load:
+        constant_ms: 300
+        random_max_ms: 700
+      spike:
+        constant_ms: 300
+        random_max_ms: 700
+
+  post_store_place_order:
+    transaction_name: TX_POST_Store_PlaceOrder
+    sampler:
+      testname: "POST /v2/store/order"
+      method: POST
+      path: /v2/store/order
+      post_body_raw: true
+      payloads:
+        baseline: |
+          {
+            "id": ${__Random(101,9999,)},
+            "petId": ${petId},
+            "quantity": ${__Random(1,5,)},
+            "shipDate": "2026-04-21T12:00:00.000Z",
+            "status": "placed",
+            "complete": false
+          }
+        load: |
+          {
+            "id": ${__Random(101,9999,)},
+            "petId": ${petId},
+            "quantity": ${__Random(1,5,)},
+            "shipDate": "2026-04-21T12:00:00.000Z",
+            "status": "placed",
+            "complete": false
+          }
+        spike: |
+          {
+            "id": ${__Random(101,9999,)},
+            "petId": ${petId},
+            "quantity": ${__Random(1,5,)},
+            "shipDate": "2026-04-21T12:00:00.000Z",
+            "status": "placed",
+            "complete": false
+          }
+      extractors:
+        - type: json
+          testname: Extract createdOrderId
+          variable: createdOrderId
+          json_path: $.id
+          match_no: 1
+          default: -1
+    assertions:
+      response_codes:
+        normal: [200]
+        spike: [200, 429, 503]
+      duration_ms:
+        baseline: 5000
+        load: 5000
+        spike: 5000
+    timers:
+      baseline:
+        constant_ms: 500
+        random_max_ms: 1000
+      load:
+        constant_ms: 300
+        random_max_ms: 700
+      spike:
+        constant_ms: 300
+        random_max_ms: 700
+
+  put_pet_update:
+    transaction_name: TX_PUT_Pet_Update
+    sampler:
+      testname: "PUT /v2/pet"
+      method: PUT
+      path: /v2/pet
+      post_body_raw: true
+      payloads:
+        baseline: |
+          {
+            "id": ${petId},
+            "category": { "id": 1, "name": "Dogs" },
+            "name": "updated-dog-${__threadNum}",
+            "photoUrls": ["https://example.com/updated.jpg"],
+            "tags": [{ "id": 1, "name": "updated" }],
+            "status": "pending"
+          }
+        load: |
+          {
+            "id": ${petId},
+            "category": { "id": 1, "name": "Dogs" },
+            "name": "updated-load-dog-${__threadNum}",
+            "photoUrls": ["https://example.com/updated.jpg"],
+            "tags": [{ "id": 1, "name": "updated" }],
+            "status": "pending"
+          }
+        spike: |
+          {
+            "id": ${petId},
+            "category": { "id": 1, "name": "Dogs" },
+            "name": "spike-updated-dog-${__threadNum}",
+            "photoUrls": ["https://example.com/updated.jpg"],
+            "tags": [{ "id": 1, "name": "updated" }],
+            "status": "pending"
+          }
+    assertions:
+      response_codes:
+        normal: [200]
+        spike: [200, 429, 503]
+      duration_ms:
+        baseline: 5000
+        load: 5000
+        spike: 5000
+    timers:
+      baseline:
+        constant_ms: 500
+        random_max_ms: 1000
+      load:
+        constant_ms: 300
+        random_max_ms: 700
+      spike:
+        constant_ms: 300
+        random_max_ms: 700
+
+  delete_pet_remove:
+    transaction_name: TX_DELETE_Pet_Remove
+    sampler:
+      testname: "DELETE /v2/pet/{petId}"
+      method: DELETE
+      path: "/v2/pet/${petId}"
+      data_dependencies:
+        - pet_ids
+    assertions:
+      response_codes:
+        normal: [200]
+        spike: [200, 429, 503]
+      duration_ms:
+        baseline: 3000
+        load: 3000
+        spike: 3000
+    timers:
+      baseline:
+        constant_ms: 500
+        random_max_ms: 1000
+      load:
+        constant_ms: 300
+        random_max_ms: 700
+      spike:
+        constant_ms: 300
+        random_max_ms: 700
+
+journeys:
+  standard_iteration:
+    prelude:
+      - login_user
+    scenario_group_members:
+      baseline:
+        reads:
+          - get_store_inventory
+          - get_pet_find_by_status_available
+          - get_pet_by_id
+          - get_store_order_by_id
+        creates:
+          - post_pet_create
+          - post_store_place_order
+        updates:
+          - put_pet_update
+        deletes:
+          - delete_pet_remove
+      load:
+        reads:
+          - get_store_inventory
+          - get_pet_find_by_status_available
+          - get_pet_find_by_status_pending
+          - get_pet_by_id
+          - get_store_order_by_id
+        creates:
+          - post_pet_create
+          - post_store_place_order
+        updates:
+          - put_pet_update
+        deletes:
+          - delete_pet_remove
+      spike:
+        reads:
+          - get_store_inventory
+          - get_pet_find_by_status_available
+          - get_pet_find_by_status_pending
+          - get_pet_by_id
+          - get_store_order_by_id
+        creates:
+          - post_pet_create
+          - post_store_place_order
+        updates:
+          - put_pet_update
+        deletes:
+          - delete_pet_remove
+
+analysis:
+  global_error_pct_default: 1.0
+  warn_error_pct_default: 0.5
+  scenario_meta:
+    TC-PERF-01:
+      name: Baseline - 50 Concurrent Users
+      users: 50
+      ramp_up_s: 5
+      hold_s: 180
+      ramp_down_s: 5
+      total_s: 190
+      objective: Establish baseline performance under minimal load.
+    TC-PERF-02:
+      name: Load - 100 Concurrent Users
+      users: 100
+      ramp_up_s: 10
+      hold_s: 180
+      ramp_down_s: 100
+      total_s: 290
+      objective: Validate API stability at 2x baseline concurrency.
+    TC-PERF-03:
+      name: Spike - 100 Base + 80 Surge Users
+      users: 180
+      ramp_up_s: 10
+      hold_s: 180
+      ramp_down_s: 100
+      spike_users: 80
+      spike_at_s: 90
+      spike_hold_s: 30
+      total_s: 330
+      objective: Validate API resilience under abrupt plus 80 percent user surge.
+  sla:
+    TC-PERF-01:
+      type: per_transaction
+      global_error_pct: 1.0
+      warn_error_pct: 0.5
+      transactions:
+        TX_POST_User_Login: { p90_ms: 600, p99_ms: 1200 }
+        TX_GET_Store_Inventory: { p90_ms: 450, p99_ms: 900 }
+        TX_GET_Pet_FindByStatus_Available: { p90_ms: 600, p99_ms: 1200 }
+        TX_GET_Pet_FindByStatus_Pending: { p90_ms: 600, p99_ms: 1200 }
+        TX_GET_Pet_ById: { p90_ms: 400, p99_ms: 900 }
+        TX_POST_Pet_Create: { p90_ms: 900, p99_ms: 1800 }
+        TX_PUT_Pet_Update: { p90_ms: 900, p99_ms: 1800 }
+        TX_POST_Store_PlaceOrder: { p90_ms: 900, p99_ms: 1800 }
+        TX_GET_Store_OrderById: { p90_ms: 400, p99_ms: 900 }
+        TX_DELETE_Pet_Remove: { p90_ms: 600, p99_ms: 1200 }
+    TC-PERF-02:
+      type: aggregate
+      global_error_pct: 1.0
+      warn_error_pct: 0.5
+      avg_ms: 800
+      p99_ms: 2500
+      min_tps: 18.0
+    TC-PERF-03:
+      type: spike
+      global_error_pct: 5.0
+      warn_error_pct: 1.0
+      p99_ms: 4500
+
+scenarios:
+  TC-PERF-01:
+    key: baseline
+    display_name: TC-PERF-01 Baseline 50 Users
+    output_file: TC-PERF-01_baseline_50users.jmx
+    objective: Baseline load test with 50 concurrent users. Ramp-up 5s, hold 180s, ramp-down 5s.
+    testplan_comments: "TC-PERF-01: Baseline load test with 50 concurrent users. Ramp-up 5s, hold 180s, ramp-down 5s."
+    thread_group:
+      type: ultimate
+      testname: TG-01 Baseline 50 Users
+      rows:
+        - threads: 50
+          initial_delay_s: 0
+          startup_time_s: 5
+          hold_time_s: 180
+          shutdown_time_s: 5
+    listeners:
+      debug: true
+      summary: true
+      aggregate: true
+      response_times: true
+      active_threads: true
+      tps: true
+      synthesis: true
+      response_codes: false
+
+  TC-PERF-02:
+    key: load
+    display_name: TC-PERF-02 Load 100 Users
+    output_file: TC-PERF-02_load_100users.jmx
+    objective: Moderate load test with 100 concurrent users. Ramp-up 10s, hold 180s, ramp-down 100s.
+    testplan_comments: "TC-PERF-02: Moderate load test with 100 concurrent users. Ramp-up 10s, hold 180s, ramp-down 100s."
+    thread_group:
+      type: ultimate
+      testname: TG-02 Load 100 Users
+      rows:
+        - threads: 100
+          initial_delay_s: 0
+          startup_time_s: 10
+          hold_time_s: 180
+          shutdown_time_s: 100
+    listeners:
+      debug: false
+      summary: true
+      aggregate: true
+      response_times: true
+      active_threads: true
+      tps: true
+      synthesis: true
+      response_codes: false
+
+  TC-PERF-03:
+    key: spike
+    display_name: TC-PERF-03 Spike Test 80 Percent Mid-Traffic Surge
+    output_file: TC-PERF-03_spike_100users.jmx
+    objective: Spike test with 100 base users and 80 additional users injected at t=90s for 30s.
+    testplan_comments: "TC-PERF-03: Spike test - 100 base users + 80 percent surge (+80 users) at t=90s for 30s. Total ~290s."
+    thread_group:
+      type: ultimate
+      testname: TG-03 Spike 100+80 Users
+      rows:
+        - threads: 100
+          initial_delay_s: 0
+          startup_time_s: 10
+          hold_time_s: 180
+          shutdown_time_s: 100
+        - threads: 80
+          initial_delay_s: 90
+          startup_time_s: 5
+          hold_time_s: 30
+          shutdown_time_s: 5
+    spike_policy:
+      allowed_response_codes: [200, 429, 503]
+      notes:
+        - 429 and 503 are treated as tolerated backpressure responses during the spike scenario.
+    listeners:
+      debug: false
+      summary: true
+      aggregate: true
+      response_times: true
+      active_threads: true
+      tps: true
+      synthesis: true
+      response_codes: true

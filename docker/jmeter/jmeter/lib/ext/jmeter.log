@@ -1,0 +1,1306 @@
+2026-04-23 17:24:39,978 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-04-23 17:24:39,991 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
+2026-04-23 17:24:39,992 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: Version 5.6.3
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: java.version=21.0.10
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: os.arch=aarch64
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: os.version=26.3.1
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: java.awt.headless=null
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-04-23 17:24:39,995 INFO o.a.j.JMeter: Available Processors =12
+2026-04-23 17:24:40,001 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-04-23 17:24:40,001 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-04-23 17:24:40,001 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
+2026-04-23 17:24:40,001 INFO o.a.j.JMeter: user.dir  =/opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext
+2026-04-23 17:24:40,001 INFO o.a.j.JMeter: PWD       =/opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext
+2026-04-23 17:24:40,018 INFO o.a.j.JMeter: IP: 192.168.50.140 Name: w-tan-6w657 FullName: 192.168.50.140
+2026-04-23 17:24:40,026 INFO o.a.j.JMeter: Loaded icon properties from org/apache/jmeter/images/icon.properties
+2026-04-23 17:24:40,289 INFO o.a.j.JMeterGuiLauncher: Setting LAF to: com.github.weisj.darklaf.DarkLaf:com.github.weisj.darklaf.theme.DarculaTheme
+2026-04-23 17:24:41,304 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.action.Command], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,343 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.action.Command], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,345 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.action.Command], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,347 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.action.Command], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,353 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.action.Command], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,355 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.action.Command], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,355 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.action.Command], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,357 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.action.Command], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,465 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.plugin.MenuCreator], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,466 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.plugin.MenuCreator], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,466 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.plugin.MenuCreator], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,467 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.plugin.MenuCreator], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,467 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.plugin.MenuCreator], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,468 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.plugin.MenuCreator], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,468 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.plugin.MenuCreator], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,468 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.gui.plugin.MenuCreator], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:24:41,523 INFO o.j.r.JARSourceHTTP: Requesting https://jmeter-plugins.org/repo/?installID=mac_os_x-b377de0d6162d803ee996c22ce01d162-gui
+2026-04-23 17:24:42,416 WARN o.j.r.PluginManagerMenuItem: Failed to load plugin updates info
+javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:130) ~[?:?]
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:383) ~[?:?]
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:326) ~[?:?]
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:321) ~[?:?]
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1287) ~[?:?]
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.onConsumeCertificate(CertificateMessage.java:1164) ~[?:?]
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.consume(CertificateMessage.java:1107) ~[?:?]
+	at java.base/sun.security.ssl.SSLHandshake.consume(SSLHandshake.java:393) ~[?:?]
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:477) ~[?:?]
+	at java.base/sun.security.ssl.HandshakeContext.dispatch(HandshakeContext.java:448) ~[?:?]
+	at java.base/sun.security.ssl.TransportContext.dispatch(TransportContext.java:206) ~[?:?]
+	at java.base/sun.security.ssl.SSLTransport.decode(SSLTransport.java:172) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.decode(SSLSocketImpl.java:1506) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.readHandshakeRecord(SSLSocketImpl.java:1421) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:455) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.startHandshake(SSLSocketImpl.java:426) ~[?:?]
+	at org.apache.http.conn.ssl.SSLSocketFactory.createLayeredSocket(SSLSocketFactory.java:570) ~[httpclient-4.5.14.jar:4.5.14]
+	at org.apache.http.conn.ssl.SSLSocketFactory.connectSocket(SSLSocketFactory.java:554) ~[httpclient-4.5.14.jar:4.5.14]
+	at org.apache.http.conn.ssl.SSLSocketFactory.connectSocket(SSLSocketFactory.java:415) ~[httpclient-4.5.14.jar:4.5.14]
+	at org.apache.http.impl.conn.DefaultClientConnectionOperator.openConnection(DefaultClientConnectionOperator.java:180) ~[httpclient-4.5.14.jar:4.5.14]
+	at org.apache.http.impl.conn.ManagedClientConnectionImpl.open(ManagedClientConnectionImpl.java:326) ~[httpclient-4.5.14.jar:4.5.14]
+	at org.apache.http.impl.client.DefaultRequestDirector.tryConnect(DefaultRequestDirector.java:605) ~[httpclient-4.5.14.jar:4.5.14]
+	at org.apache.http.impl.client.DefaultRequestDirector.execute(DefaultRequestDirector.java:440) ~[httpclient-4.5.14.jar:4.5.14]
+	at org.apache.http.impl.client.AbstractHttpClient.doExecute(AbstractHttpClient.java:835) ~[httpclient-4.5.14.jar:4.5.14]
+	at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:83) ~[httpclient-4.5.14.jar:4.5.14]
+	at org.apache.http.impl.client.CloseableHttpClient.execute(CloseableHttpClient.java:56) ~[httpclient-4.5.14.jar:4.5.14]
+	at org.jmeterplugins.repository.JARSourceHTTP.execute(JARSourceHTTP.java:499) ~[jmeter-plugins-manager-1.9.jar:?]
+	at org.jmeterplugins.repository.JARSourceHTTP.execute(JARSourceHTTP.java:494) ~[jmeter-plugins-manager-1.9.jar:?]
+	at org.jmeterplugins.repository.JARSourceHTTP.getJSON(JARSourceHTTP.java:152) ~[jmeter-plugins-manager-1.9.jar:?]
+	at org.jmeterplugins.repository.JARSourceHTTP.getRepositories(JARSourceHTTP.java:276) ~[jmeter-plugins-manager-1.9.jar:?]
+	at org.jmeterplugins.repository.JARSourceHTTP.getRepo(JARSourceHTTP.java:304) ~[jmeter-plugins-manager-1.9.jar:?]
+	at org.jmeterplugins.repository.PluginManager.load(PluginManager.java:71) ~[jmeter-plugins-manager-1.9.jar:?]
+	at org.jmeterplugins.repository.PluginManagerMenuItem$1.run(PluginManagerMenuItem.java:38) [jmeter-plugins-manager-1.9.jar:?]
+Caused by: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:388) ~[?:?]
+	at java.base/sun.security.validator.PKIXValidator.engineValidate(PKIXValidator.java:271) ~[?:?]
+	at java.base/sun.security.validator.Validator.validate(Validator.java:256) ~[?:?]
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:230) ~[?:?]
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:132) ~[?:?]
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1271) ~[?:?]
+	... 28 more
+Caused by: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.build(SunCertPathBuilder.java:148) ~[?:?]
+	at java.base/sun.security.provider.certpath.SunCertPathBuilder.engineBuild(SunCertPathBuilder.java:129) ~[?:?]
+	at java.base/java.security.cert.CertPathBuilder.build(CertPathBuilder.java:297) ~[?:?]
+	at java.base/sun.security.validator.PKIXValidator.doBuild(PKIXValidator.java:383) ~[?:?]
+	at java.base/sun.security.validator.PKIXValidator.engineValidate(PKIXValidator.java:271) ~[?:?]
+	at java.base/sun.security.validator.Validator.validate(Validator.java:256) ~[?:?]
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkTrusted(X509TrustManagerImpl.java:230) ~[?:?]
+	at java.base/sun.security.ssl.X509TrustManagerImpl.checkServerTrusted(X509TrustManagerImpl.java:132) ~[?:?]
+	at java.base/sun.security.ssl.CertificateMessage$T13CertificateConsumer.checkServerCerts(CertificateMessage.java:1271) ~[?:?]
+	... 28 more
+2026-04-23 17:24:43,043 WARN o.a.j.g.ObjectTableModel: Header count=13 but classes count=11
+2026-04-23 17:24:43,043 WARN o.a.j.g.ObjectTableModel: Header count=13 but writeFunctor count=11
+2026-04-23 17:26:29,980 INFO o.a.j.s.FileServer: Default base='/opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext'
+2026-04-23 17:26:29,982 INFO o.a.j.g.a.Load: Loading file: /Users/wtan/Documents/demo-jmeter-with-genAi/test-plans/TC-PERF-01_baseline_50users.jmx
+2026-04-23 17:26:29,982 INFO o.a.j.s.FileServer: Set new base='/Users/wtan/Documents/demo-jmeter-with-genAi/test-plans'
+2026-04-23 17:26:30,076 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-04-23 17:26:30,081 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-04-23 17:26:30,082 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-04-23 17:26:30,082 INFO o.a.j.s.SaveService: Loading file: /Users/wtan/Documents/demo-jmeter-with-genAi/test-plans/TC-PERF-01_baseline_50users.jmx
+2026-04-23 17:26:30,159 INFO o.a.j.p.h.c.CookieManager: Settings: Delete null: true Check: true Allow variable: true Save: false Prefix: COOKIE_
+2026-04-23 17:26:30,160 INFO o.a.j.p.h.c.CacheManager: Will only cache the following methods: [GET]
+2026-04-23 17:26:30,165 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-04-23 17:26:30,165 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-04-23 17:26:30,165 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-04-23 17:26:30,165 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-04-23 17:26:30,165 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-04-23 17:26:30,165 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-04-23 17:26:30,173 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-04-23 17:26:30,173 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-04-23 17:26:30,173 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-04-23 17:26:30,173 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-04-23 17:26:30,271 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-04-23 17:26:30,271 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-04-23 17:26:30,304 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,306 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,306 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,307 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,307 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,307 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,308 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,308 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,483 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,484 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,484 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,485 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,485 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,485 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,486 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,486 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,493 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,494 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,494 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,495 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,495 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,495 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,495 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,495 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,584 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.backend.BackendListenerClient], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,585 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.backend.BackendListenerClient], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,585 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.backend.BackendListenerClient], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,586 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.backend.BackendListenerClient], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,586 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.backend.BackendListenerClient], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,586 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.backend.BackendListenerClient], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,586 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.backend.BackendListenerClient], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,586 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.backend.BackendListenerClient], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-23 17:26:30,597 INFO o.a.j.s.FileServer: Set new base='/Users/wtan/Documents/demo-jmeter-with-genAi/test-plans'
+2026-04-24 11:17:49,144 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-04-24 11:17:49,146 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-04-24 11:17:49,146 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-04-24 11:17:49,150 INFO o.a.j.r.ResultCollector: Folder at /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/results/TC-PERF-01 was created
+2026-04-24 11:17:49,156 INFO o.a.j.g.u.JMeterMenuBar: setRunning(true, *local*)
+2026-04-24 11:17:49,201 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : TG-01 Baseline 50 Users
+2026-04-24 11:17:49,201 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group TG-01 Baseline 50 Users.
+2026-04-24 11:17:49,201 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-04-24 11:17:49,201 INFO k.a.j.t.AbstractSimpleThreadGroup: Starting thread group number 1 threads 50
+2026-04-24 11:17:49,233 INFO k.a.j.t.AbstractSimpleThreadGroup: Started thread group number 1
+2026-04-24 11:17:49,233 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-04-24 11:17:49,303 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-50
+2026-04-24 11:17:49,305 INFO o.a.j.s.FileServer: Stored: test-data/orders.csv
+2026-04-24 11:17:49,305 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:49,306 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-50
+2026-04-24 11:17:49,406 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-49
+2026-04-24 11:17:49,407 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:49,407 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-49
+2026-04-24 11:17:49,504 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-48
+2026-04-24 11:17:49,504 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:49,504 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-48
+2026-04-24 11:17:49,603 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-47
+2026-04-24 11:17:49,603 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:49,603 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-47
+2026-04-24 11:17:49,705 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-46
+2026-04-24 11:17:49,706 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:49,706 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-46
+2026-04-24 11:17:49,804 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-45
+2026-04-24 11:17:49,804 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:49,805 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-45
+2026-04-24 11:17:49,906 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-44
+2026-04-24 11:17:49,906 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:49,906 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-44
+2026-04-24 11:17:50,004 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-43
+2026-04-24 11:17:50,004 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:50,004 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-43
+2026-04-24 11:17:50,102 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-42
+2026-04-24 11:17:50,102 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:50,103 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-42
+2026-04-24 11:17:50,206 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-41
+2026-04-24 11:17:50,206 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:50,206 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-41
+2026-04-24 11:17:50,306 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-40
+2026-04-24 11:17:50,307 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:50,307 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-40
+2026-04-24 11:17:50,404 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-39
+2026-04-24 11:17:50,405 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:50,405 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-39
+2026-04-24 11:17:50,506 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-38
+2026-04-24 11:17:50,506 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:50,507 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-38
+2026-04-24 11:17:50,603 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-37
+2026-04-24 11:17:50,604 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:50,604 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-37
+2026-04-24 11:17:50,702 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-36
+2026-04-24 11:17:50,703 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:50,703 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-36
+2026-04-24 11:17:50,802 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-35
+2026-04-24 11:17:50,803 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:50,803 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-35
+2026-04-24 11:17:50,907 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-34
+2026-04-24 11:17:50,908 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:50,909 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-34
+2026-04-24 11:17:51,004 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-33
+2026-04-24 11:17:51,005 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:51,005 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-33
+2026-04-24 11:17:51,106 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-32
+2026-04-24 11:17:51,108 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:51,110 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-32
+2026-04-24 11:17:51,204 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-31
+2026-04-24 11:17:51,204 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:51,205 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-31
+2026-04-24 11:17:51,303 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-30
+2026-04-24 11:17:51,303 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:51,304 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-30
+2026-04-24 11:17:51,404 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-29
+2026-04-24 11:17:51,405 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:51,405 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-29
+2026-04-24 11:17:51,504 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-28
+2026-04-24 11:17:51,504 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:51,504 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-28
+2026-04-24 11:17:51,603 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-27
+2026-04-24 11:17:51,604 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:51,604 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-27
+2026-04-24 11:17:51,706 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-26
+2026-04-24 11:17:51,707 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:51,708 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-26
+2026-04-24 11:17:51,806 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-25
+2026-04-24 11:17:51,808 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:51,809 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-25
+2026-04-24 11:17:51,907 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-24
+2026-04-24 11:17:51,909 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:51,909 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-24
+2026-04-24 11:17:52,006 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-23
+2026-04-24 11:17:52,007 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:52,008 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-23
+2026-04-24 11:17:52,106 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-22
+2026-04-24 11:17:52,108 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:52,109 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-22
+2026-04-24 11:17:52,206 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-21
+2026-04-24 11:17:52,208 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:52,209 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-21
+2026-04-24 11:17:52,304 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-20
+2026-04-24 11:17:52,305 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:52,305 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-20
+2026-04-24 11:17:52,404 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-19
+2026-04-24 11:17:52,405 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:52,406 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-19
+2026-04-24 11:17:52,505 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-18
+2026-04-24 11:17:52,507 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:52,507 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-18
+2026-04-24 11:17:52,604 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-17
+2026-04-24 11:17:52,606 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:52,607 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-17
+2026-04-24 11:17:52,706 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-16
+2026-04-24 11:17:52,706 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:52,707 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-16
+2026-04-24 11:17:52,806 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-15
+2026-04-24 11:17:52,807 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:52,807 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-15
+2026-04-24 11:17:52,903 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-14
+2026-04-24 11:17:52,903 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:52,904 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-14
+2026-04-24 11:17:53,004 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-13
+2026-04-24 11:17:53,005 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:53,005 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-13
+2026-04-24 11:17:53,106 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-12
+2026-04-24 11:17:53,106 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:53,106 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-12
+2026-04-24 11:17:53,205 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-11
+2026-04-24 11:17:53,205 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:53,206 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-11
+2026-04-24 11:17:53,306 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-10
+2026-04-24 11:17:53,308 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:53,309 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-10
+2026-04-24 11:17:53,403 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-9
+2026-04-24 11:17:53,405 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:53,405 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-9
+2026-04-24 11:17:53,506 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-8
+2026-04-24 11:17:53,510 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:53,510 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-8
+2026-04-24 11:17:53,602 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-7
+2026-04-24 11:17:53,603 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:53,603 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-7
+2026-04-24 11:17:53,705 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-6
+2026-04-24 11:17:53,705 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:53,705 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-6
+2026-04-24 11:17:53,806 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-5
+2026-04-24 11:17:53,806 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:53,807 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-5
+2026-04-24 11:17:53,902 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-4
+2026-04-24 11:17:53,902 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:53,903 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-4
+2026-04-24 11:17:54,006 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-3
+2026-04-24 11:17:54,007 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:54,007 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-3
+2026-04-24 11:17:54,101 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-2
+2026-04-24 11:17:54,101 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:54,102 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-2
+2026-04-24 11:17:54,204 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-1
+2026-04-24 11:17:54,204 ERROR o.a.j.t.JMeterThread: Test failed!
+java.lang.IllegalArgumentException: File orders.csv must exist and be readable
+	at org.apache.jmeter.services.FileServer.createBufferedReader(FileServer.java:424) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.services.FileServer.readLine(FileServer.java:340) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.config.CSVDataSet.iterationStart(CSVDataSet.java:182) ~[ApacheJMeter_components.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterationStart(GenericController.java:412) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.fireIterEvents(GenericController.java:404) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.GenericController.next(GenericController.java:170) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.control.LoopController.next(LoopController.java:119) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.AbstractThreadGroup.next(AbstractThreadGroup.java:109) ~[ApacheJMeter_core.jar:5.6.3]
+	at org.apache.jmeter.threads.JMeterThread.run(JMeterThread.java:266) ~[ApacheJMeter_core.jar:5.6.3]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+2026-04-24 11:17:54,204 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-1
+2026-04-24 11:17:54,204 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-04-24 11:17:54,205 INFO o.a.j.g.u.JMeterMenuBar: setRunning(false, *local*)
+2026-04-24 11:38:44,038 INFO o.a.j.g.a.Load: Loading file: /Users/wtan/Documents/demo-jmeter-with-genAi/test-plans/TC-PERF-01_baseline_50users.jmx
+2026-04-24 11:38:44,039 INFO o.a.j.s.FileServer: Set new base='/Users/wtan/Documents/demo-jmeter-with-genAi/test-plans'
+2026-04-24 11:38:44,039 INFO o.a.j.s.SaveService: Loading file: /Users/wtan/Documents/demo-jmeter-with-genAi/test-plans/TC-PERF-01_baseline_50users.jmx
+2026-04-24 11:38:44,105 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,107 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,107 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,108 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,109 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,109 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,109 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,111 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,115 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,116 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,116 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,117 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,117 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,117 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,117 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,117 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 11:38:44,168 INFO o.a.j.s.FileServer: Set new base='/Users/wtan/Documents/demo-jmeter-with-genAi/test-plans'
+2026-04-24 11:38:56,780 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-04-24 11:38:56,780 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-04-24 11:38:56,782 INFO o.a.j.g.u.JMeterMenuBar: setRunning(true, *local*)
+2026-04-24 11:38:56,829 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : TG-01 Baseline 50 Users
+2026-04-24 11:38:56,829 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group TG-01 Baseline 50 Users.
+2026-04-24 11:38:56,829 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-04-24 11:38:56,829 INFO k.a.j.t.AbstractSimpleThreadGroup: Starting thread group number 1 threads 50
+2026-04-24 11:38:56,840 INFO k.a.j.t.AbstractSimpleThreadGroup: Started thread group number 1
+2026-04-24 11:38:56,840 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-04-24 11:38:56,931 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-50
+2026-04-24 11:38:56,931 INFO o.a.j.s.FileServer: Stored: ../test-data/orders.csv
+2026-04-24 11:38:56,944 INFO o.a.j.s.FileServer: Stored: ../test-data/pets.csv
+2026-04-24 11:38:57,032 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-49
+2026-04-24 11:38:57,135 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-48
+2026-04-24 11:38:57,231 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-47
+2026-04-24 11:38:57,335 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-46
+2026-04-24 11:38:57,435 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-45
+2026-04-24 11:38:57,534 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-44
+2026-04-24 11:38:57,631 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-43
+2026-04-24 11:38:57,732 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-42
+2026-04-24 11:38:57,774 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = w-tan-6w657
+2026-04-24 11:38:57,777 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-04-24 11:38:57,835 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-41
+2026-04-24 11:38:57,934 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-40
+2026-04-24 11:38:58,032 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-39
+2026-04-24 11:38:58,085 INFO o.a.j.p.h.s.h.LazyLayeredConnectionSocketFactory: Setting up HTTPS TrustAll Socket Factory
+2026-04-24 11:38:58,086 INFO o.a.j.u.JsseSSLManager: Using default SSL protocol: TLS
+2026-04-24 11:38:58,086 INFO o.a.j.u.JsseSSLManager: SSL session context: per-thread
+2026-04-24 11:38:58,135 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-38
+2026-04-24 11:38:58,235 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-37
+2026-04-24 11:38:58,332 INFO o.a.j.u.SSLManager: JmeterKeyStore Location:  type JKS
+2026-04-24 11:38:58,332 INFO o.a.j.u.SSLManager: KeyStore created OK
+2026-04-24 11:38:58,332 WARN o.a.j.u.SSLManager: Keystore file not found, loading empty keystore
+2026-04-24 11:38:58,335 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-36
+2026-04-24 11:38:58,435 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-35
+2026-04-24 11:38:58,535 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-34
+2026-04-24 11:38:58,635 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-33
+2026-04-24 11:38:58,735 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-32
+2026-04-24 11:38:58,833 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-31
+2026-04-24 11:38:58,935 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-30
+2026-04-24 11:38:59,034 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-29
+2026-04-24 11:38:59,130 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-28
+2026-04-24 11:38:59,234 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-27
+2026-04-24 11:38:59,332 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-26
+2026-04-24 11:38:59,435 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-25
+2026-04-24 11:38:59,535 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-24
+2026-04-24 11:38:59,633 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-23
+2026-04-24 11:38:59,735 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-22
+2026-04-24 11:38:59,835 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-21
+2026-04-24 11:38:59,933 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-20
+2026-04-24 11:39:00,031 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-19
+2026-04-24 11:39:00,135 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-18
+2026-04-24 11:39:00,235 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-17
+2026-04-24 11:39:00,335 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-16
+2026-04-24 11:39:00,435 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-15
+2026-04-24 11:39:00,533 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-14
+2026-04-24 11:39:00,635 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-13
+2026-04-24 11:39:00,735 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-12
+2026-04-24 11:39:00,830 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-11
+2026-04-24 11:39:00,934 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-10
+2026-04-24 11:39:01,035 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-9
+2026-04-24 11:39:01,130 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-8
+2026-04-24 11:39:01,232 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-7
+2026-04-24 11:39:01,333 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-6
+2026-04-24 11:39:01,435 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-5
+2026-04-24 11:39:01,532 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-4
+2026-04-24 11:39:01,636 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-3
+2026-04-24 11:39:01,734 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-2
+2026-04-24 11:39:01,835 INFO o.a.j.t.JMeterThread: Thread started: TG-01 Baseline 50 Users 1-1
+2026-04-24 11:42:01,106 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-48
+2026-04-24 11:42:01,139 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-50
+2026-04-24 11:42:01,202 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-49
+2026-04-24 11:42:01,497 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-46
+2026-04-24 11:42:01,884 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-47
+2026-04-24 11:42:02,059 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-43
+2026-04-24 11:42:02,202 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-42
+2026-04-24 11:42:02,335 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-38
+2026-04-24 11:42:02,344 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-36
+2026-04-24 11:42:02,505 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-45
+2026-04-24 11:42:02,505 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-45
+2026-04-24 11:42:02,511 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-40
+2026-04-24 11:42:02,607 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-41
+2026-04-24 11:42:02,618 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-44
+2026-04-24 11:42:02,619 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-44
+2026-04-24 11:42:02,738 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-35
+2026-04-24 11:42:02,802 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-32
+2026-04-24 11:42:02,802 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-31
+2026-04-24 11:42:02,976 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-39
+2026-04-24 11:42:03,081 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-37
+2026-04-24 11:42:03,272 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-34
+2026-04-24 11:42:03,310 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-30
+2026-04-24 11:42:03,368 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-26
+2026-04-24 11:42:03,532 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-27
+2026-04-24 11:42:03,534 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-25
+2026-04-24 11:42:03,855 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-33
+2026-04-24 11:42:03,873 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-28
+2026-04-24 11:42:03,873 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-33
+2026-04-24 11:42:03,873 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-24
+2026-04-24 11:42:04,099 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-29
+2026-04-24 11:42:04,100 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-29
+2026-04-24 11:42:04,396 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-22
+2026-04-24 11:42:04,432 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-17
+2026-04-24 11:42:04,512 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-20
+2026-04-24 11:42:04,793 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-16
+2026-04-24 11:42:04,845 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-23
+2026-04-24 11:42:04,846 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-23
+2026-04-24 11:42:04,846 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-18
+2026-04-24 11:42:05,038 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-12
+2026-04-24 11:42:05,086 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-9
+2026-04-24 11:42:05,112 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-21
+2026-04-24 11:42:05,112 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-21
+2026-04-24 11:42:05,208 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-13
+2026-04-24 11:42:05,277 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-14
+2026-04-24 11:42:05,308 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-4
+2026-04-24 11:42:05,504 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-19
+2026-04-24 11:42:05,504 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-19
+2026-04-24 11:42:05,589 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-7
+2026-04-24 11:42:05,733 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-15
+2026-04-24 11:42:05,734 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-15
+2026-04-24 11:42:05,836 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-10
+2026-04-24 11:42:06,010 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-6
+2026-04-24 11:42:06,048 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-11
+2026-04-24 11:42:06,048 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-11
+2026-04-24 11:42:06,129 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-1
+2026-04-24 11:42:06,324 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-2
+2026-04-24 11:42:06,356 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-8
+2026-04-24 11:42:06,356 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-8
+2026-04-24 11:42:06,584 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-3
+2026-04-24 11:42:07,379 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-01 Baseline 50 Users 1-5
+2026-04-24 11:42:07,399 INFO o.a.j.t.JMeterThread: Thread finished: TG-01 Baseline 50 Users 1-5
+2026-04-24 11:42:07,400 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-04-24 11:42:07,400 INFO o.a.j.s.FileServer: Close: ../test-data/orders.csv
+2026-04-24 11:42:07,400 INFO o.a.j.s.FileServer: Close: ../test-data/pets.csv
+2026-04-24 11:42:07,401 INFO o.a.j.g.u.JMeterMenuBar: setRunning(false, *local*)
+2026-04-24 13:00:19,167 INFO o.a.j.g.a.Load: Loading file: /Users/wtan/Documents/demo-jmeter-with-genAi/test-plans/TC-PERF-02_load_100users.jmx
+2026-04-24 13:00:19,168 INFO o.a.j.s.FileServer: Set new base='/Users/wtan/Documents/demo-jmeter-with-genAi/test-plans'
+2026-04-24 13:00:19,168 INFO o.a.j.s.SaveService: Loading file: /Users/wtan/Documents/demo-jmeter-with-genAi/test-plans/TC-PERF-02_load_100users.jmx
+2026-04-24 13:00:19,296 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,298 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,298 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,300 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,300 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,300 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,301 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,302 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.ResultRenderer], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,306 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,307 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-synthesis-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,307 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-additional-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,308 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-casutg-2.10.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,308 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-graphs-basic-2.0.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,308 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-filterresults-2.2.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,308 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-tst-2.6.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,308 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-cmn-jmeter-0.7.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.visualizers.RequestView], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-04-24 13:00:19,363 INFO o.a.j.s.FileServer: Set new base='/Users/wtan/Documents/demo-jmeter-with-genAi/test-plans'
+2026-04-24 13:00:39,228 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-04-24 13:00:39,229 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-04-24 13:00:39,231 INFO o.a.j.r.ResultCollector: Folder at /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/results/TC-PERF-02 was created
+2026-04-24 13:00:39,232 INFO o.a.j.g.u.JMeterMenuBar: setRunning(true, *local*)
+2026-04-24 13:00:39,285 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : TG-02 Load 100 Users
+2026-04-24 13:00:39,285 INFO o.a.j.e.StandardJMeterEngine: Starting 100 threads for group TG-02 Load 100 Users.
+2026-04-24 13:00:39,285 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-04-24 13:00:39,285 INFO k.a.j.t.AbstractSimpleThreadGroup: Starting thread group number 1 threads 100
+2026-04-24 13:00:39,309 INFO k.a.j.t.AbstractSimpleThreadGroup: Started thread group number 1
+2026-04-24 13:00:39,309 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-04-24 13:00:39,386 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-100
+2026-04-24 13:00:39,387 INFO o.a.j.s.FileServer: Stored: ../test-data/orders.csv
+2026-04-24 13:00:39,388 INFO o.a.j.s.FileServer: Stored: ../test-data/pets.csv
+2026-04-24 13:00:39,486 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-99
+2026-04-24 13:00:39,585 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-98
+2026-04-24 13:00:39,685 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-97
+2026-04-24 13:00:39,789 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-96
+2026-04-24 13:00:39,888 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-95
+2026-04-24 13:00:39,986 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-94
+2026-04-24 13:00:40,090 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-93
+2026-04-24 13:00:40,190 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-92
+2026-04-24 13:00:40,288 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-91
+2026-04-24 13:00:40,390 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-90
+2026-04-24 13:00:40,486 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-89
+2026-04-24 13:00:40,586 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-88
+2026-04-24 13:00:40,688 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-87
+2026-04-24 13:00:40,786 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-86
+2026-04-24 13:00:40,890 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-85
+2026-04-24 13:00:40,988 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-84
+2026-04-24 13:00:41,090 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-83
+2026-04-24 13:00:41,190 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-82
+2026-04-24 13:00:41,289 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-81
+2026-04-24 13:00:41,390 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-80
+2026-04-24 13:00:41,486 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-79
+2026-04-24 13:00:41,590 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-78
+2026-04-24 13:00:41,690 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-77
+2026-04-24 13:00:41,786 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-76
+2026-04-24 13:00:41,886 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-75
+2026-04-24 13:00:41,985 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-74
+2026-04-24 13:00:42,090 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-73
+2026-04-24 13:00:42,190 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-72
+2026-04-24 13:00:42,287 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-71
+2026-04-24 13:00:42,390 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-70
+2026-04-24 13:00:42,490 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-69
+2026-04-24 13:00:42,590 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-68
+2026-04-24 13:00:42,691 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-67
+2026-04-24 13:00:42,785 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-66
+2026-04-24 13:00:42,888 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-65
+2026-04-24 13:00:42,990 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-64
+2026-04-24 13:00:43,090 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-63
+2026-04-24 13:00:43,189 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-62
+2026-04-24 13:00:43,289 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-61
+2026-04-24 13:00:43,389 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-60
+2026-04-24 13:00:43,487 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-59
+2026-04-24 13:00:43,590 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-58
+2026-04-24 13:00:43,690 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-57
+2026-04-24 13:00:43,787 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-56
+2026-04-24 13:00:43,889 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-55
+2026-04-24 13:00:43,990 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-54
+2026-04-24 13:00:44,090 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-53
+2026-04-24 13:00:44,189 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-52
+2026-04-24 13:00:44,290 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-51
+2026-04-24 13:00:44,386 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-50
+2026-04-24 13:00:44,489 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-49
+2026-04-24 13:00:44,590 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-48
+2026-04-24 13:00:44,690 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-47
+2026-04-24 13:00:44,790 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-46
+2026-04-24 13:00:44,888 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-45
+2026-04-24 13:00:44,985 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-44
+2026-04-24 13:00:45,091 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-43
+2026-04-24 13:00:45,186 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-42
+2026-04-24 13:00:45,288 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-41
+2026-04-24 13:00:45,390 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-40
+2026-04-24 13:00:45,490 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-39
+2026-04-24 13:00:45,586 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-38
+2026-04-24 13:00:45,690 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-37
+2026-04-24 13:00:45,791 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-36
+2026-04-24 13:00:45,890 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-35
+2026-04-24 13:00:45,990 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-34
+2026-04-24 13:00:46,090 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-33
+2026-04-24 13:00:46,186 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-32
+2026-04-24 13:00:46,290 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-31
+2026-04-24 13:00:46,388 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-30
+2026-04-24 13:00:46,491 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-29
+2026-04-24 13:00:46,589 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-28
+2026-04-24 13:00:46,690 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-27
+2026-04-24 13:00:46,790 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-26
+2026-04-24 13:00:46,886 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-25
+2026-04-24 13:00:46,987 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-24
+2026-04-24 13:00:47,091 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-23
+2026-04-24 13:00:47,191 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-22
+2026-04-24 13:00:47,286 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-21
+2026-04-24 13:00:47,390 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-20
+2026-04-24 13:00:47,488 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-19
+2026-04-24 13:00:47,588 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-18
+2026-04-24 13:00:47,687 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-17
+2026-04-24 13:00:47,790 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-16
+2026-04-24 13:00:47,888 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-15
+2026-04-24 13:00:47,987 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-14
+2026-04-24 13:00:48,086 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-13
+2026-04-24 13:00:48,187 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-12
+2026-04-24 13:00:48,289 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-11
+2026-04-24 13:00:48,389 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-10
+2026-04-24 13:00:48,488 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-9
+2026-04-24 13:00:48,589 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-8
+2026-04-24 13:00:48,690 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-7
+2026-04-24 13:00:48,790 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-6
+2026-04-24 13:00:48,889 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-5
+2026-04-24 13:00:48,989 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-4
+2026-04-24 13:00:49,087 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-3
+2026-04-24 13:00:49,189 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-2
+2026-04-24 13:00:49,286 INFO o.a.j.t.JMeterThread: Thread started: TG-02 Load 100 Users 1-1
+2026-04-24 13:03:50,223 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-100
+2026-04-24 13:03:52,168 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-98
+2026-04-24 13:03:52,334 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-99
+2026-04-24 13:03:52,334 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-99
+2026-04-24 13:03:53,369 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-97
+2026-04-24 13:03:53,369 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-97
+2026-04-24 13:03:54,030 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-96
+2026-04-24 13:03:54,808 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-95
+2026-04-24 13:03:55,916 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-94
+2026-04-24 13:03:57,817 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-93
+2026-04-24 13:03:57,817 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-93
+2026-04-24 13:03:58,872 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-92
+2026-04-24 13:03:58,872 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-92
+2026-04-24 13:03:59,453 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-91
+2026-04-24 13:03:59,454 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-91
+2026-04-24 13:03:59,852 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-90
+2026-04-24 13:04:01,460 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-89
+2026-04-24 13:04:01,460 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-89
+2026-04-24 13:04:02,051 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-88
+2026-04-24 13:04:03,614 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-87
+2026-04-24 13:04:03,614 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-87
+2026-04-24 13:04:04,923 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-85
+2026-04-24 13:04:05,277 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-86
+2026-04-24 13:04:05,277 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-86
+2026-04-24 13:04:07,232 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-84
+2026-04-24 13:04:07,233 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-84
+2026-04-24 13:04:07,248 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-83
+2026-04-24 13:04:08,992 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-82
+2026-04-24 13:04:08,993 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-82
+2026-04-24 13:04:09,226 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-81
+2026-04-24 13:04:09,787 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-80
+2026-04-24 13:04:11,168 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-79
+2026-04-24 13:04:11,777 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-78
+2026-04-24 13:04:13,336 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-77
+2026-04-24 13:04:13,337 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-77
+2026-04-24 13:04:14,719 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-76
+2026-04-24 13:04:14,719 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-76
+2026-04-24 13:04:14,915 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-75
+2026-04-24 13:04:16,606 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-74
+2026-04-24 13:04:16,606 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-74
+2026-04-24 13:04:18,178 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-73
+2026-04-24 13:04:18,178 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-73
+2026-04-24 13:04:18,573 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-72
+2026-04-24 13:04:18,573 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-72
+2026-04-24 13:04:18,788 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-71
+2026-04-24 13:04:20,194 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-70
+2026-04-24 13:04:21,493 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-69
+2026-04-24 13:04:21,493 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-69
+2026-04-24 13:04:22,332 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-68
+2026-04-24 13:04:22,332 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-68
+2026-04-24 13:04:23,162 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-67
+2026-04-24 13:04:25,066 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-66
+2026-04-24 13:04:25,067 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-66
+2026-04-24 13:04:25,459 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-65
+2026-04-24 13:04:25,459 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-65
+2026-04-24 13:04:27,245 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-64
+2026-04-24 13:04:27,245 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-64
+2026-04-24 13:04:27,817 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-63
+2026-04-24 13:04:27,817 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-63
+2026-04-24 13:04:28,306 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-62
+2026-04-24 13:04:28,306 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-62
+2026-04-24 13:04:29,620 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-60
+2026-04-24 13:04:29,990 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-61
+2026-04-24 13:04:29,990 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-61
+2026-04-24 13:04:31,406 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-59
+2026-04-24 13:04:31,406 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-59
+2026-04-24 13:04:31,916 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-58
+2026-04-24 13:04:32,684 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-57
+2026-04-24 13:04:33,789 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-56
+2026-04-24 13:04:35,868 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-55
+2026-04-24 13:04:35,869 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-55
+2026-04-24 13:04:35,907 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-54
+2026-04-24 13:04:37,573 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-53
+2026-04-24 13:04:38,050 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-53
+2026-04-24 13:04:38,091 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-52
+2026-04-24 13:04:39,383 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-51
+2026-04-24 13:04:39,383 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-51
+2026-04-24 13:04:40,176 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-50
+2026-04-24 13:04:40,996 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-49
+2026-04-24 13:04:42,299 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-48
+2026-04-24 13:04:42,299 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-48
+2026-04-24 13:04:43,208 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-47
+2026-04-24 13:04:44,460 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-46
+2026-04-24 13:04:44,460 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-46
+2026-04-24 13:04:45,477 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-45
+2026-04-24 13:04:45,478 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-45
+2026-04-24 13:04:46,807 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-44
+2026-04-24 13:04:46,808 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-44
+2026-04-24 13:04:47,694 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-42
+2026-04-24 13:04:48,325 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-43
+2026-04-24 13:04:48,956 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-43
+2026-04-24 13:04:49,524 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-41
+2026-04-24 13:04:49,560 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-41
+2026-04-24 13:04:50,121 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-40
+2026-04-24 13:04:51,175 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-39
+2026-04-24 13:04:52,545 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-38
+2026-04-24 13:04:52,546 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-38
+2026-04-24 13:04:53,597 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-37
+2026-04-24 13:04:53,597 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-37
+2026-04-24 13:04:54,226 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-36
+2026-04-24 13:04:55,535 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-35
+2026-04-24 13:04:55,677 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-35
+2026-04-24 13:04:55,678 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-34
+2026-04-24 13:04:57,319 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-33
+2026-04-24 13:04:58,080 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-33
+2026-04-24 13:04:58,101 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-32
+2026-04-24 13:04:59,135 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-31
+2026-04-24 13:05:01,200 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-30
+2026-04-24 13:05:01,200 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-30
+2026-04-24 13:05:01,229 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-29
+2026-04-24 13:05:02,801 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-28
+2026-04-24 13:05:02,802 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-28
+2026-04-24 13:05:03,545 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-27
+2026-04-24 13:05:03,545 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-27
+2026-04-24 13:05:04,363 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-26
+2026-04-24 13:05:04,364 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-26
+2026-04-24 13:05:05,365 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-25
+2026-04-24 13:05:06,615 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-25
+2026-04-24 13:05:06,615 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-24
+2026-04-24 13:05:06,615 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-24
+2026-04-24 13:05:06,632 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-23
+2026-04-24 13:05:08,808 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-22
+2026-04-24 13:05:09,572 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-21
+2026-04-24 13:05:10,073 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-22
+2026-04-24 13:05:10,098 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-21
+2026-04-24 13:05:10,115 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-20
+2026-04-24 13:05:11,095 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-19
+2026-04-24 13:05:12,343 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-18
+2026-04-24 13:05:12,350 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-18
+2026-04-24 13:05:13,151 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-17
+2026-04-24 13:05:14,229 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-16
+2026-04-24 13:05:15,700 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-15
+2026-04-24 13:05:15,701 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-15
+2026-04-24 13:05:16,384 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-14
+2026-04-24 13:05:16,550 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-14
+2026-04-24 13:05:17,467 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-13
+2026-04-24 13:05:17,479 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-13
+2026-04-24 13:05:18,300 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-12
+2026-04-24 13:05:18,696 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-12
+2026-04-24 13:05:18,703 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-11
+2026-04-24 13:05:19,611 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-10
+2026-04-24 13:05:21,771 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-9
+2026-04-24 13:05:21,771 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-9
+2026-04-24 13:05:21,783 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-8
+2026-04-24 13:05:22,925 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-7
+2026-04-24 13:05:24,219 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-6
+2026-04-24 13:05:25,114 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-5
+2026-04-24 13:05:25,657 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-4
+2026-04-24 13:05:27,091 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-3
+2026-04-24 13:05:28,351 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-2
+2026-04-24 13:05:28,385 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-2
+2026-04-24 13:05:30,188 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: TG-02 Load 100 Users 1-1
+2026-04-24 13:05:31,364 INFO o.a.j.t.JMeterThread: Thread finished: TG-02 Load 100 Users 1-1
+2026-04-24 13:05:31,365 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-04-24 13:05:31,365 INFO o.a.j.s.FileServer: Close: ../test-data/orders.csv
+2026-04-24 13:05:31,365 INFO o.a.j.s.FileServer: Close: ../test-data/pets.csv
+2026-04-24 13:05:31,370 INFO o.a.j.g.u.JMeterMenuBar: setRunning(false, *local*)
