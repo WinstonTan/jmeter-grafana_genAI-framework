@@ -1,0 +1,52 @@
+version: 1
+contract:
+  type: sut-config-base
+  purpose: human-authored onboarding layer (minimal)
+sut:
+  id: restful-booker
+  display_name: 'Restful-booker'
+  kind: rest-api
+  base_url: 'https://restful-booker.herokuapp.com'
+  openapi_url: '/Users/wtan/Downloads/booker-swagger.json'
+  auth:
+    type: none
+endpoint_scope:
+  include_tags: ["basic & bearer"]
+  exclude_paths: ["N"]
+defaults:
+  scenario_profiles:
+    baseline:
+      users: 50
+      ramp_up_s: 5
+      hold_s: 180
+      ramp_down_s: 5
+    load:
+      users: 100
+      ramp_up_s: 10
+      hold_s: 180
+      ramp_down_s: 100
+    spike:
+      base_users: 100
+      spike_users: 80
+      spike_at_s: 90
+      spike_hold_s: 30
+      ramp_up_s: 10
+      hold_s: 180
+      ramp_down_s: 100
+  think_time_profiles:
+    baseline:
+      constant_ms: 500
+      random_max_ms: 1000
+    load:
+      constant_ms: 300
+      random_max_ms: 700
+    spike:
+      constant_ms: 300
+      random_max_ms: 700
+analysis_defaults:
+  global_error_pct_default: 1.0
+  warn_error_pct_default: 0.5
+runner:
+  results_dir_template: results/${SCENARIO_ID}
+  report_dir_template: reports/${SCENARIO_ID}
+  jmx_output_template: test-plans/${scenario.output_file}

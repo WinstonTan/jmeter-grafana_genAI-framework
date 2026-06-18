@@ -113,6 +113,107 @@ def deep_merge(left, right)
 end
 
 
+def deep_copy(value)
+  case value
+  when Hash
+    value.each_with_object({}) { |(key, inner), acc| acc[key] = deep_copy(inner) }
+  when Array
+    value.map { |item| deep_copy(item) }
+  else
+    value
+  end
+end
+
+
+def normalize_auth_mode(mode)
+  normalized = mode.to_s.strip.downcase.gsub(/[_\s]+/, ' ')
+  case normalized
+  when '', 'none' then 'none'
+  when 'basic' then 'basic'
+  when 'bearer' then 'bearer'
+  when 'api key', 'api_key' then 'api_key'
+  when 'basic & bearer', 'basic + bearer', 'basic and bearer', 'basic bearer', 'chained' then 'chained'
+  when 'composite' then 'composite'
+  else normalized.tr(' ', '_')
+  end
+end
+
+
+def normalize_auth_config(raw_auth)
+  auth = raw_auth.is_a?(Hash) ? deep_copy(raw_auth) : { 'type' => raw_auth }
+  mode = normalize_auth_mode(auth['mode'] || auth['type'] || 'none')
+
+  case mode
+  when 'chained'
+    {
+      'type' => 'chained',
+      'token_acquisition' => deep_merge(
+        {
+          'type' => 'basic',
+          'endpoint' => '/auth',
+          'method' => 'POST',
+          'username' => '${__P(api.username,admin)}',
+          'password' => '${__P(api.password,password123)}',
+          'extract' => {
+            'from' => 'json',
+            'field' => '$.token',
+            'variable' => 'token'
+          }
+        },
+        auth['token_acquisition'] || {}
+      ),
+      'request_auth' => deep_merge(
+        {
+          'type' => 'bearer',
+          'token_variable' => 'token'
+        },
+        auth['request_auth'] || {}
+      )
+    }
+  when 'composite'
+    {
+      'type' => 'composite',
+      'request_auth' => {
+        'basic' => deep_merge(
+          {
+            'username' => '${__P(api.username,admin)}',
+            'password' => '${__P(api.password,password123)}'
+          },
+          auth.dig('request_auth', 'basic') || {}
+        ),
+        'bearer' => deep_merge(
+          {
+            'header' => 'X-Bearer-Token',
+            'token' => '${__P(api.token,)}'
+          },
+          auth.dig('request_auth', 'bearer') || {}
+        )
+      }
+    }
+  when 'basic'
+    {
+      'type' => 'basic',
+      'username' => auth['username'] || '${__P(api.username,admin)}',
+      'password' => auth['password'] || '${__P(api.password,password123)}'
+    }
+  when 'bearer'
+    {
+      'type' => 'bearer',
+      'token' => auth['token'] || '${__P(api.token,)}',
+      'token_variable' => auth['token_variable']
+    }.reject { |_key, value| value.nil? }
+  when 'api_key'
+    {
+      'type' => 'api_key',
+      'header' => auth['header'] || 'X-API-Key',
+      'value' => auth['value'] || '${__P(api.key,)}'
+    }
+  else
+    { 'type' => mode }
+  end
+end
+
+
 def scenario_key_from_id(scenario_id)
   case scenario_id
   when 'TC-PERF-01' then 'baseline'
@@ -203,7 +304,7 @@ def extract_base_from_monolith(monolith)
       'kind' => monolith.dig('sut', 'kind') || 'rest-api',
       'base_url' => monolith.dig('sut', 'connection', 'base_url'),
       'openapi_url' => monolith.dig('sut', 'documentation', 'openapi_url'),
-      'auth' => { 'type' => 'none' }
+      'auth' => normalize_auth_config(monolith.dig('sut', 'auth') || { 'type' => 'none' })
     },
     'endpoint_scope' => {
       'include_tags' => ['pet', 'store', 'user'],
@@ -330,6 +431,30 @@ def derive_thread_rows(profile, scenario_key)
         'shutdown_time_s' => profile['ramp_down_s'] || 5
       }
     ]
+  end
+end
+
+
+def default_scenarios_from_profiles(sut_id, profiles)
+  SCENARIO_IDS.each_with_object({}) do |(scenario_key, scenario_id), acc|
+    profile = profiles[scenario_key] || {}
+    acc[scenario_id] = {
+      'scenario_key' => scenario_key,
+      'display_name' => "#{scenario_id} #{scenario_key.capitalize}",
+      'output_file' => default_output_file(sut_id, scenario_id, scenario_key, profile),
+      'objective' => "#{scenario_key.capitalize} scenario",
+      'thread_group_rows' => derive_thread_rows(profile, scenario_key),
+      'listeners' => {
+        'summary' => true,
+        'aggregate' => true,
+        'response_times' => true,
+        'active_threads' => true,
+        'tps' => true,
+        'synthesis' => true,
+        'response_codes' => scenario_key == 'spike'
+      },
+      'overrides' => {}
+    }
   end
 end
 
@@ -508,6 +633,7 @@ end
 def infer_runtime_model(base)
   spec = fetch_openapi_spec(base.dig('sut', 'openapi_url'))
   sut_id = base.dig('sut', 'id') || 'sut'
+  think_time_profiles = deep_copy(base.dig('defaults', 'think_time_profiles') || {})
   data_sources = infer_data_sources(spec, sut_id)
   data_source_map = data_sources.each_with_object({}) { |entry, acc| acc[entry['variable_names']] = entry['id'] }
   transactions = {}
@@ -558,7 +684,7 @@ def infer_runtime_model(base)
             },
             'duration_ms' => default_duration_map(method_up)
           },
-          'timers' => base.dig('defaults', 'think_time_profiles') || {}
+          'timers' => deep_copy(think_time_profiles)
         }
         if transaction_name.match?(/Login|Auth|Token/) || path.match?(%r{/login|/auth|/token}i)
           transaction['always_run_before_groups'] = true
@@ -683,10 +809,13 @@ end
 def build_generated(base, scenarios_file, runtime_model, base_path:, scenarios_path:, output_path:)
   sut_id = base.dig('sut', 'id') || 'sut'
   profiles = base.dig('defaults', 'scenario_profiles') || {}
+  think_time_profiles = deep_copy(base.dig('defaults', 'think_time_profiles') || {})
+  input_scenarios = scenarios_file['scenarios']
+  input_scenarios = default_scenarios_from_profiles(sut_id, profiles) if input_scenarios.nil? || input_scenarios.empty?
   resolved_scenarios = {}
   warnings = []
 
-  (scenarios_file['scenarios'] || {}).each do |scenario_id, scenario_cfg|
+  input_scenarios.each do |scenario_id, scenario_cfg|
     scenario_key = scenario_cfg['scenario_key'] || scenario_key_from_id(scenario_id)
     profile = profiles[scenario_key] || {}
     warnings << "No base profile found for scenario_key='#{scenario_key}' used by #{scenario_id}" if profile.empty?
@@ -725,19 +854,19 @@ def build_generated(base, scenarios_file, runtime_model, base_path:, scenarios_p
       ],
       'warnings' => warnings
     },
-    'sut' => base['sut'],
-    'endpoint_scope' => base['endpoint_scope'],
-    'runner' => base['runner'],
+    'sut' => deep_merge(deep_copy(base['sut'] || {}), { 'auth' => normalize_auth_config(base.dig('sut', 'auth') || { 'type' => 'none' }) }),
+    'endpoint_scope' => deep_copy(base['endpoint_scope'] || {}),
+    'runner' => deep_copy(base['runner'] || {}),
     'analysis_defaults' => deep_merge(DEFAULTS['project_defaults']['analysis'], base['analysis_defaults'] || {}),
     'analysis' => build_analysis(base, resolved_scenarios, runtime_model),
     'runtime' => {
-      'think_time_profiles' => base.dig('defaults', 'think_time_profiles') || {},
-      'data_sources' => runtime_model['data_sources'] || [],
-      'listeners' => runtime_model['listeners'] || default_listeners,
-      'backend_listener' => runtime_model['backend_listener'] || default_backend_listener(sut_id),
-      'traffic_groups' => runtime_model['traffic_groups'] || DEFAULTS['project_defaults']['traffic_groups'],
-      'transactions' => runtime_model['transactions'] || {},
-      'journeys' => runtime_model['journeys'] || build_journeys_from_transactions(runtime_model['transactions'] || {}),
+      'think_time_profiles' => think_time_profiles,
+      'data_sources' => deep_copy(runtime_model['data_sources'] || []),
+      'listeners' => deep_copy(runtime_model['listeners'] || default_listeners),
+      'backend_listener' => deep_copy(runtime_model['backend_listener'] || default_backend_listener(sut_id)),
+      'traffic_groups' => deep_copy(runtime_model['traffic_groups'] || DEFAULTS['project_defaults']['traffic_groups']),
+      'transactions' => deep_copy(runtime_model['transactions'] || {}),
+      'journeys' => deep_copy(runtime_model['journeys'] || build_journeys_from_transactions(runtime_model['transactions'] || {})),
       'scenarios' => resolved_scenarios
     },
     'output' => {
@@ -771,7 +900,7 @@ end
 def write_yaml!(path, hash, force: false)
   raise CliError, "Refusing to overwrite existing file without --force: #{path}" if File.exist?(path) && !force
   FileUtils.mkdir_p(File.dirname(path))
-  File.write(path, YAML.dump(hash))
+  File.write(path, YAML.dump(deep_copy(hash)))
 end
 
 
@@ -786,7 +915,7 @@ def run_build(options)
   runtime_model = runtime_model_for_sut(sut_id, base_yaml)
   generated = build_generated(base_yaml, scenarios_yaml, runtime_model, base_path: rel_path(base_path), scenarios_path: rel_path(scenarios_path), output_path: rel_path(output_path))
   FileUtils.mkdir_p(File.dirname(output_path))
-  File.write(output_path, YAML.dump(generated))
+  File.write(output_path, YAML.dump(deep_copy(generated)))
   puts "Created #{rel_path(output_path)}"
 end
 

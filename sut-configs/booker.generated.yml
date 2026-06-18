@@ -1,0 +1,662 @@
+---
+version: 1
+contract:
+  type: sut-config-generated
+  generated_at_utc: '2026-06-03T06:13:30Z'
+  source_files:
+    base: sut-configs/booker.base.yml
+    scenarios: sut-configs/booker.scenarios.yml
+  merge_precedence:
+  - openapi_inference
+  - base_file
+  - scenario_overrides_file
+  - project_defaults
+  - derived_fields
+  notes:
+  - This file is machine-generated. Edit *.base.yml and *.scenarios.yml instead.
+  - OpenAPI inference runs when no richer legacy monolithic contract is available
+    for the SUT.
+  warnings: []
+sut:
+  id: booker
+  display_name: Restful-booker Playground API
+  kind: rest-api
+  base_url: https://restful-booker.herokuapp.com
+  openapi_url: "/Users/wtan/Downloads/booker-swagger.json"
+  auth:
+    type: chained
+    token_acquisition:
+      type: basic
+      endpoint: /auth
+      method: POST
+      username: ${__P(api.username,admin)}
+      password: ${__P(api.password,password123)}
+      extract:
+        from: json
+        field: $.token
+        variable: token
+    request_auth:
+      type: bearer
+      token_variable: token
+endpoint_scope:
+  include_tags: []
+  exclude_paths: []
+runner:
+  results_dir_template: results/${SCENARIO_ID}
+  report_dir_template: reports/${SCENARIO_ID}
+  jmx_output_template: test-plans/${scenario.output_file}
+analysis_defaults:
+  global_error_pct_default: 1.0
+  warn_error_pct_default: 0.5
+analysis:
+  global_error_pct_default: 1.0
+  warn_error_pct_default: 0.5
+  scenario_meta: {}
+  sla:
+    TC-PERF-01:
+      type: per_transaction
+      global_error_pct: 1.0
+      warn_error_pct: 0.5
+      transactions:
+        TX_GET_Ping:
+          p90_ms: 600
+          p99_ms: 1200
+        TX_POST_Auth:
+          p90_ms: 900
+          p99_ms: 1800
+        TX_GET_Booking:
+          p90_ms: 600
+          p99_ms: 1200
+        TX_POST_Booking:
+          p90_ms: 900
+          p99_ms: 1800
+        TX_GET_Booking_Id:
+          p90_ms: 600
+          p99_ms: 1200
+        TX_PUT_Booking_Id:
+          p90_ms: 900
+          p99_ms: 1800
+        TX_PATCH_Booking_Id:
+          p90_ms: 900
+          p99_ms: 1800
+        TX_DELETE_Booking_Id:
+          p90_ms: 600
+          p99_ms: 1200
+    TC-PERF-02:
+      type: aggregate
+      global_error_pct: 1.0
+      warn_error_pct: 0.5
+      avg_ms: 800
+      p99_ms: 2500
+      min_tps: 18.0
+    TC-PERF-03:
+      type: spike
+      global_error_pct: 5.0
+      warn_error_pct: 1.0
+      p99_ms: 4500
+runtime:
+  think_time_profiles:
+    baseline:
+      constant_ms: 500
+      random_max_ms: 1000
+    load:
+      constant_ms: 300
+      random_max_ms: 700
+    spike:
+      constant_ms: 300
+      random_max_ms: 700
+  data_sources:
+  - id: id_data
+    testname: CSV id
+    type: csv
+    file: "../test-data/booker_id.csv"
+    variable_names: id
+    delimiter: ","
+    quoted_data: false
+    recycle_on_eof: true
+    stop_thread_on_eof: false
+    share_mode: shareMode.all
+    encoding: UTF-8
+    ignore_first_line: false
+    sample_values:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+  listeners:
+    debug:
+      type: view_results_tree
+      filename: results/${SCENARIO_ID}/debug.jtl
+    summary:
+      type: summary_report
+      filename: results/${SCENARIO_ID}/summary.csv
+    aggregate:
+      type: aggregate_report
+      filename: results/${SCENARIO_ID}/aggregate.csv
+    response_times:
+      type: response_times_over_time
+      filename: results/${SCENARIO_ID}/response-times.jtl
+      interval_grouping_ms: 500
+    active_threads:
+      type: active_threads_over_time
+      filename: results/${SCENARIO_ID}/active-threads.jtl
+      interval_grouping_ms: 500
+    tps:
+      type: transactions_per_second
+      filename: results/${SCENARIO_ID}/tps.jtl
+      interval_grouping_ms: 1000
+    response_codes:
+      type: response_codes_per_second
+      filename: results/${SCENARIO_ID}/response-codes.jtl
+      scenarios:
+      - TC-PERF-03
+    synthesis:
+      type: synthesis_report
+      filename: results/${SCENARIO_ID}/synthesis.csv
+      interval_grouping_ms: 500
+  backend_listener:
+    enabled: true
+    type: influxdb
+    classname: org.apache.jmeter.visualizers.backend.influxdb.InfluxdbBackendListenerClient
+    arguments:
+      influxdbMetricsSender: org.apache.jmeter.visualizers.backend.influxdb.HttpMetricsSender
+      influxdbUrl: http://${__P(influxdb.host,localhost)}:8086/write?db=jmeter
+      application: booker-${SCENARIO_ID}
+      measurement: jmeter
+      summaryOnly: false
+      samplersRegex: ".*"
+      percentiles: 90;95;99
+      testTitle: Test name
+      eventTags: ''
+  traffic_groups:
+  - id: reads
+    testname: 65% Read Operations
+    controller_type: throughput
+    percent: 65.0
+  - id: creates
+    testname: 20% Create Operations
+    controller_type: throughput
+    percent: 20.0
+  - id: updates
+    testname: 10% Update Operations
+    controller_type: throughput
+    percent: 10.0
+  - id: deletes
+    testname: 5% Delete Operations
+    controller_type: throughput
+    percent: 5.0
+  transactions:
+    tx_get_ping:
+      transaction_name: TX_GET_Ping
+      group: reads
+      sampler:
+        testname: GET /ping
+        method: GET
+        path: "/ping"
+        data_dependencies: []
+      assertions:
+        response_codes:
+          normal:
+          - 200
+          - 201
+          - 202
+          - 204
+          spike:
+          - 200
+          - 201
+          - 202
+          - 204
+          - 429
+          - 503
+        duration_ms:
+          baseline: 2000
+          load: 2000
+          spike: 3000
+      timers:
+        baseline:
+          constant_ms: 500
+          random_max_ms: 1000
+        load:
+          constant_ms: 300
+          random_max_ms: 700
+        spike:
+          constant_ms: 300
+          random_max_ms: 700
+    tx_post_auth:
+      transaction_name: TX_POST_Auth
+      group: creates
+      sampler:
+        testname: POST /auth
+        method: POST
+        path: "/auth"
+        data_dependencies: []
+        post_body_raw: true
+        payloads:
+          baseline: |-
+            {
+              "username": "sample-username",
+              "password": "sample-password"
+            }
+          load: |-
+            {
+              "username": "sample-username",
+              "password": "sample-password"
+            }
+          spike: |-
+            {
+              "username": "sample-username",
+              "password": "sample-password"
+            }
+      assertions:
+        response_codes:
+          normal:
+          - 200
+          - 201
+          - 202
+          - 204
+          spike:
+          - 200
+          - 201
+          - 202
+          - 204
+          - 429
+          - 503
+        duration_ms:
+          baseline: 5000
+          load: 5000
+          spike: 5000
+      timers:
+        baseline:
+          constant_ms: 500
+          random_max_ms: 1000
+        load:
+          constant_ms: 300
+          random_max_ms: 700
+        spike:
+          constant_ms: 300
+          random_max_ms: 700
+      always_run_before_groups: true
+    tx_get_booking:
+      transaction_name: TX_GET_Booking
+      group: reads
+      sampler:
+        testname: GET /booking
+        method: GET
+        path: "/booking"
+        data_dependencies: []
+      assertions:
+        response_codes:
+          normal:
+          - 200
+          - 201
+          - 202
+          - 204
+          spike:
+          - 200
+          - 201
+          - 202
+          - 204
+          - 429
+          - 503
+        duration_ms:
+          baseline: 2000
+          load: 2000
+          spike: 3000
+      timers:
+        baseline:
+          constant_ms: 500
+          random_max_ms: 1000
+        load:
+          constant_ms: 300
+          random_max_ms: 700
+        spike:
+          constant_ms: 300
+          random_max_ms: 700
+    tx_post_booking:
+      transaction_name: TX_POST_Booking
+      group: creates
+      sampler:
+        testname: POST /booking
+        method: POST
+        path: "/booking"
+        data_dependencies: []
+        post_body_raw: true
+        payloads:
+          baseline: |-
+            {
+              "firstname": "sample-firstname",
+              "lastname": "sample-lastname",
+              "totalprice": 1,
+              "depositpaid": false,
+              "bookingdates": {
+                "checkin": "sample-checkin",
+                "checkout": "sample-checkout"
+              },
+              "additionalneeds": "sample-additionalneeds"
+            }
+          load: |-
+            {
+              "firstname": "sample-firstname",
+              "lastname": "sample-lastname",
+              "totalprice": 1,
+              "depositpaid": false,
+              "bookingdates": {
+                "checkin": "sample-checkin",
+                "checkout": "sample-checkout"
+              },
+              "additionalneeds": "sample-additionalneeds"
+            }
+          spike: |-
+            {
+              "firstname": "sample-firstname",
+              "lastname": "sample-lastname",
+              "totalprice": 1,
+              "depositpaid": false,
+              "bookingdates": {
+                "checkin": "sample-checkin",
+                "checkout": "sample-checkout"
+              },
+              "additionalneeds": "sample-additionalneeds"
+            }
+      assertions:
+        response_codes:
+          normal:
+          - 200
+          - 201
+          - 202
+          - 204
+          spike:
+          - 200
+          - 201
+          - 202
+          - 204
+          - 429
+          - 503
+        duration_ms:
+          baseline: 5000
+          load: 5000
+          spike: 5000
+      timers:
+        baseline:
+          constant_ms: 500
+          random_max_ms: 1000
+        load:
+          constant_ms: 300
+          random_max_ms: 700
+        spike:
+          constant_ms: 300
+          random_max_ms: 700
+    tx_get_booking_id:
+      transaction_name: TX_GET_Booking_Id
+      group: reads
+      sampler:
+        testname: GET /booking/{id}
+        method: GET
+        path: "/booking/${id}"
+        data_dependencies:
+        - id_data
+      assertions:
+        response_codes:
+          normal:
+          - 200
+          - 201
+          - 202
+          - 204
+          spike:
+          - 200
+          - 201
+          - 202
+          - 204
+          - 429
+          - 503
+        duration_ms:
+          baseline: 2000
+          load: 2000
+          spike: 3000
+      timers:
+        baseline:
+          constant_ms: 500
+          random_max_ms: 1000
+        load:
+          constant_ms: 300
+          random_max_ms: 700
+        spike:
+          constant_ms: 300
+          random_max_ms: 700
+    tx_put_booking_id:
+      transaction_name: TX_PUT_Booking_Id
+      group: updates
+      sampler:
+        testname: PUT /booking/{id}
+        method: PUT
+        path: "/booking/${id}"
+        data_dependencies:
+        - id_data
+        post_body_raw: true
+        payloads:
+          baseline: |-
+            {
+              "firstname": "sample-firstname",
+              "lastname": "sample-lastname",
+              "totalprice": 1,
+              "depositpaid": false,
+              "bookingdates": {
+                "checkin": "sample-checkin",
+                "checkout": "sample-checkout"
+              },
+              "additionalneeds": "sample-additionalneeds"
+            }
+          load: |-
+            {
+              "firstname": "sample-firstname",
+              "lastname": "sample-lastname",
+              "totalprice": 1,
+              "depositpaid": false,
+              "bookingdates": {
+                "checkin": "sample-checkin",
+                "checkout": "sample-checkout"
+              },
+              "additionalneeds": "sample-additionalneeds"
+            }
+          spike: |-
+            {
+              "firstname": "sample-firstname",
+              "lastname": "sample-lastname",
+              "totalprice": 1,
+              "depositpaid": false,
+              "bookingdates": {
+                "checkin": "sample-checkin",
+                "checkout": "sample-checkout"
+              },
+              "additionalneeds": "sample-additionalneeds"
+            }
+      assertions:
+        response_codes:
+          normal:
+          - 200
+          - 201
+          - 202
+          - 204
+          spike:
+          - 200
+          - 201
+          - 202
+          - 204
+          - 429
+          - 503
+        duration_ms:
+          baseline: 5000
+          load: 5000
+          spike: 5000
+      timers:
+        baseline:
+          constant_ms: 500
+          random_max_ms: 1000
+        load:
+          constant_ms: 300
+          random_max_ms: 700
+        spike:
+          constant_ms: 300
+          random_max_ms: 700
+    tx_patch_booking_id:
+      transaction_name: TX_PATCH_Booking_Id
+      group: updates
+      sampler:
+        testname: PATCH /booking/{id}
+        method: PATCH
+        path: "/booking/${id}"
+        data_dependencies:
+        - id_data
+        post_body_raw: true
+        payloads:
+          baseline: |-
+            {
+              "firstname": "sample-firstname",
+              "lastname": "sample-lastname",
+              "totalprice": 1,
+              "depositpaid": false,
+              "bookingdates": {
+                "checkin": "sample-checkin",
+                "checkout": "sample-checkout"
+              },
+              "additionalneeds": "sample-additionalneeds"
+            }
+          load: |-
+            {
+              "firstname": "sample-firstname",
+              "lastname": "sample-lastname",
+              "totalprice": 1,
+              "depositpaid": false,
+              "bookingdates": {
+                "checkin": "sample-checkin",
+                "checkout": "sample-checkout"
+              },
+              "additionalneeds": "sample-additionalneeds"
+            }
+          spike: |-
+            {
+              "firstname": "sample-firstname",
+              "lastname": "sample-lastname",
+              "totalprice": 1,
+              "depositpaid": false,
+              "bookingdates": {
+                "checkin": "sample-checkin",
+                "checkout": "sample-checkout"
+              },
+              "additionalneeds": "sample-additionalneeds"
+            }
+      assertions:
+        response_codes:
+          normal:
+          - 200
+          - 201
+          - 202
+          - 204
+          spike:
+          - 200
+          - 201
+          - 202
+          - 204
+          - 429
+          - 503
+        duration_ms:
+          baseline: 5000
+          load: 5000
+          spike: 5000
+      timers:
+        baseline:
+          constant_ms: 500
+          random_max_ms: 1000
+        load:
+          constant_ms: 300
+          random_max_ms: 700
+        spike:
+          constant_ms: 300
+          random_max_ms: 700
+    tx_delete_booking_id:
+      transaction_name: TX_DELETE_Booking_Id
+      group: deletes
+      sampler:
+        testname: DELETE /booking/{id}
+        method: DELETE
+        path: "/booking/${id}"
+        data_dependencies:
+        - id_data
+      assertions:
+        response_codes:
+          normal:
+          - 200
+          - 201
+          - 202
+          - 204
+          spike:
+          - 200
+          - 201
+          - 202
+          - 204
+          - 429
+          - 503
+        duration_ms:
+          baseline: 3000
+          load: 3000
+          spike: 3000
+      timers:
+        baseline:
+          constant_ms: 500
+          random_max_ms: 1000
+        load:
+          constant_ms: 300
+          random_max_ms: 700
+        spike:
+          constant_ms: 300
+          random_max_ms: 700
+  journeys:
+    standard_iteration:
+      prelude:
+      - tx_post_auth
+      scenario_group_members:
+        baseline:
+          reads:
+          - tx_get_ping
+          - tx_get_booking
+          - tx_get_booking_id
+          creates:
+          - tx_post_booking
+          updates:
+          - tx_put_booking_id
+          - tx_patch_booking_id
+          deletes:
+          - tx_delete_booking_id
+        load:
+          reads:
+          - tx_get_ping
+          - tx_get_booking
+          - tx_get_booking_id
+          creates:
+          - tx_post_booking
+          updates:
+          - tx_put_booking_id
+          - tx_patch_booking_id
+          deletes:
+          - tx_delete_booking_id
+        spike:
+          reads:
+          - tx_get_ping
+          - tx_get_booking
+          - tx_get_booking_id
+          creates:
+          - tx_post_booking
+          updates:
+          - tx_put_booking_id
+          - tx_patch_booking_id
+          deletes:
+          - tx_delete_booking_id
+  scenarios: {}
+output:
+  path: sut-configs/booker.generated.yml

@@ -1,0 +1,50 @@
+version: 1
+contract:
+  type: sut-config-scenarios
+  purpose: optional scenario overrides layer
+scenarios:
+  TC-PERF-01:
+    scenario_key: baseline
+    display_name: TC-PERF-01 Baseline
+    output_file: TC-PERF-01_baseline_50users.jmx
+    objective: Baseline scenario
+    thread_group_rows: []
+    listeners:
+      summary: true
+      aggregate: true
+      response_times: true
+      active_threads: true
+      tps: true
+      synthesis: true
+      response_codes: false
+    overrides: {}
+  TC-PERF-02:
+    scenario_key: load
+    display_name: TC-PERF-02 Load
+    output_file: TC-PERF-02_load_100users.jmx
+    objective: Load scenario
+    thread_group_rows: []
+    listeners:
+      summary: true
+      aggregate: true
+      response_times: true
+      active_threads: true
+      tps: true
+      synthesis: true
+      response_codes: false
+    overrides: {}
+  TC-PERF-03:
+    scenario_key: spike
+    display_name: TC-PERF-03 Spike
+    output_file: TC-PERF-03_spike_100users.jmx
+    objective: Spike scenario
+    thread_group_rows: []
+    listeners:
+      summary: true
+      aggregate: true
+      response_times: true
+      active_threads: true
+      tps: true
+      synthesis: true
+      response_codes: true
+    overrides: {}

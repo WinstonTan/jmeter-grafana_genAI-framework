@@ -1,0 +1,914 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<jmeterTestPlan version='1.2' properties='5.0' jmeter='5.6.3'>
+  <hashTree>
+    <TestPlan guiclass='TestPlanGui' testclass='TestPlan' testname='Restful-booker - TC-PERF-01 Baseline'>
+      <stringProp name='TestPlan.comments'>Baseline scenario</stringProp>
+      <elementProp name='TestPlan.user_defined_variables' elementType='Arguments' guiclass='ArgumentsPanel' testclass='Arguments'>
+        <collectionProp name='Arguments.arguments'>
+          <elementProp name='BASE_URL' elementType='Argument'>
+            <stringProp name='Argument.name'>BASE_URL</stringProp>
+            <stringProp name='Argument.value'>restful-booker.herokuapp.com</stringProp>
+            <stringProp name='Argument.metadata'>=</stringProp>
+          </elementProp>
+          <elementProp name='PROTOCOL' elementType='Argument'>
+            <stringProp name='Argument.name'>PROTOCOL</stringProp>
+            <stringProp name='Argument.value'>https</stringProp>
+            <stringProp name='Argument.metadata'>=</stringProp>
+          </elementProp>
+          <elementProp name='PORT' elementType='Argument'>
+            <stringProp name='Argument.name'>PORT</stringProp>
+            <stringProp name='Argument.value'>443</stringProp>
+            <stringProp name='Argument.metadata'>=</stringProp>
+          </elementProp>
+          <elementProp name='SCENARIO_ID' elementType='Argument'>
+            <stringProp name='Argument.name'>SCENARIO_ID</stringProp>
+            <stringProp name='Argument.value'>${__P(scenario.id,TC-PERF-01)}</stringProp>
+            <stringProp name='Argument.metadata'>=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+      <boolProp name='TestPlan.functional_mode'>false</boolProp>
+      <boolProp name='TestPlan.serialize_threadgroups'>false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <ConfigTestElement guiclass='HttpDefaultsGui' testclass='ConfigTestElement' testname='HTTP Request Defaults'>
+        <intProp name='HTTPSampler.connect_timeout'>5000</intProp>
+        <intProp name='HTTPSampler.response_timeout'>10000</intProp>
+        <stringProp name='HTTPSampler.domain'>restful-booker.herokuapp.com</stringProp>
+        <stringProp name='HTTPSampler.port'>443</stringProp>
+        <stringProp name='HTTPSampler.protocol'>https</stringProp>
+        <stringProp name='HTTPSampler.path'>/</stringProp>
+        <elementProp name='HTTPsampler.Arguments' elementType='Arguments' guiclass='HTTPArgumentsPanel' testclass='Arguments' testname='User Defined Variables'>
+          <collectionProp name='Arguments.arguments'/>
+        </elementProp>
+        <stringProp name='HTTPSampler.implementation'></stringProp>
+      </ConfigTestElement>
+      <hashTree/>
+      <kg.apc.jmeter.threads.UltimateThreadGroup guiclass='kg.apc.jmeter.threads.UltimateThreadGroupGui' testclass='kg.apc.jmeter.threads.UltimateThreadGroup' testname='TC-PERF-01 Baseline' enabled='true'>
+        <elementProp name='ThreadGroup.main_controller' elementType='LoopController' guiclass='LoopControlPanel' testclass='LoopController'>
+          <intProp name='LoopController.loops'>-1</intProp>
+          <boolProp name='LoopController.continue_forever'>false</boolProp>
+        </elementProp>
+        <collectionProp name='ultimatethreadgroupdata'>
+          <collectionProp name='row1'>
+            <stringProp name='50'>50</stringProp>
+            <stringProp name='0'>0</stringProp>
+            <stringProp name='5'>5</stringProp>
+            <stringProp name='180'>180</stringProp>
+            <stringProp name='5'>5</stringProp>
+          </collectionProp>
+        </collectionProp>
+        <stringProp name='ThreadGroup.on_sample_error'>continue</stringProp>
+      </kg.apc.jmeter.threads.UltimateThreadGroup>
+      <hashTree>
+        <HeaderManager guiclass='HeaderPanel' testclass='HeaderManager' testname='HTTP Header Manager' enabled='true'>
+          <collectionProp name='HeaderManager.headers'>
+            <elementProp name='Content-Type' elementType='Header'>
+              <stringProp name='Header.name'>Content-Type</stringProp>
+              <stringProp name='Header.value'>application/json</stringProp>
+            </elementProp>
+            <elementProp name='Accept' elementType='Header'>
+              <stringProp name='Header.name'>Accept</stringProp>
+              <stringProp name='Header.value'>application/json</stringProp>
+            </elementProp>
+          </collectionProp>
+        </HeaderManager>
+        <hashTree/>
+        <CookieManager guiclass='CookiePanel' testclass='CookieManager' testname='HTTP Cookie Manager' enabled='true'>
+          <collectionProp name='CookieManager.cookies'/>
+          <boolProp name='CookieManager.clearEachIteration'>false</boolProp>
+          <boolProp name='CookieManager.controlledByThreadGroup'>false</boolProp>
+        </CookieManager>
+        <hashTree/>
+        <CacheManager guiclass='CacheManagerGui' testclass='CacheManager' testname='HTTP Cache Manager' enabled='true'>
+          <boolProp name='clearEachIteration'>true</boolProp>
+          <boolProp name='useExpires'>true</boolProp>
+          <boolProp name='CacheManager.controlledByThread'>false</boolProp>
+        </CacheManager>
+        <hashTree/>
+        <CSVDataSet guiclass='TestBeanGUI' testclass='CSVDataSet' testname='CSV id' enabled='true'>
+          <stringProp name='filename'>../test-data/restful-booker_id.csv</stringProp>
+          <stringProp name='variableNames'>id</stringProp>
+          <stringProp name='delimiter'>,</stringProp>
+          <boolProp name='quotedData'>false</boolProp>
+          <boolProp name='recycle'>true</boolProp>
+          <boolProp name='stopThread'>false</boolProp>
+          <stringProp name='shareMode'>shareMode.all</stringProp>
+          <stringProp name='fileEncoding'>UTF-8</stringProp>
+          <boolProp name='ignoreFirstLine'>false</boolProp>
+        </CSVDataSet>
+        <hashTree/>
+        <TransactionController guiclass='TransactionControllerGui' testclass='TransactionController' testname='TX_POST_Auth' enabled='true'>
+          <boolProp name='TransactionController.parent'>true</boolProp>
+          <boolProp name='TransactionController.includeTimers'>false</boolProp>
+        </TransactionController>
+        <hashTree>
+          <HTTPSamplerProxy guiclass='HttpTestSampleGui' testclass='HTTPSamplerProxy' testname='POST /auth' enabled='true'>
+            <elementProp name='HTTPsampler.Arguments' elementType='Arguments' guiclass='HTTPArgumentsPanel' testclass='Arguments' testname='User Defined Variables'>
+              <collectionProp name='Arguments.arguments'>
+                <elementProp name='' elementType='HTTPArgument'>
+                  <boolProp name='HTTPArgument.always_encode'>false</boolProp>
+                  <stringProp name='Argument.value'>
+                    { &quot;username&quot;: &quot;sample-username&quot;,
+                    &quot;password&quot;: &quot;sample-password&quot; }
+                  </stringProp>
+                  <stringProp name='Argument.metadata'></stringProp>
+                </elementProp>
+              </collectionProp>
+            </elementProp>
+            <stringProp name='HTTPSampler.method'>POST</stringProp>
+            <stringProp name='HTTPSampler.path'>/auth</stringProp>
+            <boolProp name='HTTPSampler.follow_redirects'>true</boolProp>
+            <boolProp name='HTTPSampler.use_keepalive'>true</boolProp>
+            <boolProp name='HTTPSampler.postBodyRaw'>true</boolProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <ResponseAssertion guiclass='AssertionGui' testclass='ResponseAssertion' testname='Assert allowed codes' enabled='true'>
+              <collectionProp name='Asserion.test_strings'>
+                <stringProp name='200'>200</stringProp>
+                <stringProp name='201'>201</stringProp>
+                <stringProp name='202'>202</stringProp>
+                <stringProp name='204'>204</stringProp>
+              </collectionProp>
+              <stringProp name='Assertion.test_field'>Assertion.response_code</stringProp>
+              <intProp name='Assertion.test_type'>34</intProp>
+              <boolProp name='Assertion.assume_success'>false</boolProp>
+              <stringProp name='Assertion.custom_message'></stringProp>
+            </ResponseAssertion>
+            <hashTree/>
+            <DurationAssertion guiclass='DurationAssertionGui' testclass='DurationAssertion' testname='Duration Assert 5000ms' enabled='true'>
+              <stringProp name='DurationAssertion.duration'>5000</stringProp>
+            </DurationAssertion>
+            <hashTree/>
+            <UniformRandomTimer guiclass='UniformRandomTimerGui' testclass='UniformRandomTimer' testname='Think Time' enabled='true'>
+              <stringProp name='ConstantTimer.delay'>500</stringProp>
+              <stringProp name='RandomTimer.range'>1000.0</stringProp>
+            </UniformRandomTimer>
+            <hashTree/>
+          </hashTree>
+        </hashTree>
+        <ThroughputController guiclass='ThroughputControllerGui' testclass='ThroughputController' testname='65% Read Operations' enabled='true'>
+          <intProp name='ThroughputController.style'>1</intProp>
+          <boolProp name='ThroughputController.perThread'>false</boolProp>
+          <intProp name='ThroughputController.maxThroughput'>1</intProp>
+          <FloatProperty>
+            <name>ThroughputController.percentThroughput</name>
+            <value>65.0</value>
+            <savedValue>0.0</savedValue>
+          </FloatProperty>
+        </ThroughputController>
+        <hashTree>
+          <TransactionController guiclass='TransactionControllerGui' testclass='TransactionController' testname='TX_GET_Ping' enabled='true'>
+            <boolProp name='TransactionController.parent'>true</boolProp>
+            <boolProp name='TransactionController.includeTimers'>false</boolProp>
+          </TransactionController>
+          <hashTree>
+            <HTTPSamplerProxy guiclass='HttpTestSampleGui' testclass='HTTPSamplerProxy' testname='GET /ping' enabled='true'>
+              <elementProp name='HTTPsampler.Arguments' elementType='Arguments' guiclass='HTTPArgumentsPanel' testclass='Arguments' testname='User Defined Variables'>
+                <collectionProp name='Arguments.arguments'/>
+              </elementProp>
+              <stringProp name='HTTPSampler.method'>GET</stringProp>
+              <stringProp name='HTTPSampler.path'>/ping</stringProp>
+              <boolProp name='HTTPSampler.follow_redirects'>true</boolProp>
+              <boolProp name='HTTPSampler.use_keepalive'>true</boolProp>
+              <boolProp name='HTTPSampler.postBodyRaw'>false</boolProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <ResponseAssertion guiclass='AssertionGui' testclass='ResponseAssertion' testname='Assert allowed codes' enabled='true'>
+                <collectionProp name='Asserion.test_strings'>
+                  <stringProp name='200'>200</stringProp>
+                  <stringProp name='201'>201</stringProp>
+                  <stringProp name='202'>202</stringProp>
+                  <stringProp name='204'>204</stringProp>
+                </collectionProp>
+                <stringProp name='Assertion.test_field'>Assertion.response_code</stringProp>
+                <intProp name='Assertion.test_type'>34</intProp>
+                <boolProp name='Assertion.assume_success'>false</boolProp>
+                <stringProp name='Assertion.custom_message'></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <DurationAssertion guiclass='DurationAssertionGui' testclass='DurationAssertion' testname='Duration Assert 2000ms' enabled='true'>
+                <stringProp name='DurationAssertion.duration'>2000</stringProp>
+              </DurationAssertion>
+              <hashTree/>
+              <UniformRandomTimer guiclass='UniformRandomTimerGui' testclass='UniformRandomTimer' testname='Think Time' enabled='true'>
+                <stringProp name='ConstantTimer.delay'>500</stringProp>
+                <stringProp name='RandomTimer.range'>1000.0</stringProp>
+              </UniformRandomTimer>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
+          <TransactionController guiclass='TransactionControllerGui' testclass='TransactionController' testname='TX_GET_Booking' enabled='true'>
+            <boolProp name='TransactionController.parent'>true</boolProp>
+            <boolProp name='TransactionController.includeTimers'>false</boolProp>
+          </TransactionController>
+          <hashTree>
+            <HTTPSamplerProxy guiclass='HttpTestSampleGui' testclass='HTTPSamplerProxy' testname='GET /booking' enabled='true'>
+              <elementProp name='HTTPsampler.Arguments' elementType='Arguments' guiclass='HTTPArgumentsPanel' testclass='Arguments' testname='User Defined Variables'>
+                <collectionProp name='Arguments.arguments'/>
+              </elementProp>
+              <stringProp name='HTTPSampler.method'>GET</stringProp>
+              <stringProp name='HTTPSampler.path'>/booking</stringProp>
+              <boolProp name='HTTPSampler.follow_redirects'>true</boolProp>
+              <boolProp name='HTTPSampler.use_keepalive'>true</boolProp>
+              <boolProp name='HTTPSampler.postBodyRaw'>false</boolProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <ResponseAssertion guiclass='AssertionGui' testclass='ResponseAssertion' testname='Assert allowed codes' enabled='true'>
+                <collectionProp name='Asserion.test_strings'>
+                  <stringProp name='200'>200</stringProp>
+                  <stringProp name='201'>201</stringProp>
+                  <stringProp name='202'>202</stringProp>
+                  <stringProp name='204'>204</stringProp>
+                </collectionProp>
+                <stringProp name='Assertion.test_field'>Assertion.response_code</stringProp>
+                <intProp name='Assertion.test_type'>34</intProp>
+                <boolProp name='Assertion.assume_success'>false</boolProp>
+                <stringProp name='Assertion.custom_message'></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <DurationAssertion guiclass='DurationAssertionGui' testclass='DurationAssertion' testname='Duration Assert 2000ms' enabled='true'>
+                <stringProp name='DurationAssertion.duration'>2000</stringProp>
+              </DurationAssertion>
+              <hashTree/>
+              <UniformRandomTimer guiclass='UniformRandomTimerGui' testclass='UniformRandomTimer' testname='Think Time' enabled='true'>
+                <stringProp name='ConstantTimer.delay'>500</stringProp>
+                <stringProp name='RandomTimer.range'>1000.0</stringProp>
+              </UniformRandomTimer>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
+          <TransactionController guiclass='TransactionControllerGui' testclass='TransactionController' testname='TX_GET_Booking_Id' enabled='true'>
+            <boolProp name='TransactionController.parent'>true</boolProp>
+            <boolProp name='TransactionController.includeTimers'>false</boolProp>
+          </TransactionController>
+          <hashTree>
+            <HTTPSamplerProxy guiclass='HttpTestSampleGui' testclass='HTTPSamplerProxy' testname='GET /booking/{id}' enabled='true'>
+              <elementProp name='HTTPsampler.Arguments' elementType='Arguments' guiclass='HTTPArgumentsPanel' testclass='Arguments' testname='User Defined Variables'>
+                <collectionProp name='Arguments.arguments'/>
+              </elementProp>
+              <stringProp name='HTTPSampler.method'>GET</stringProp>
+              <stringProp name='HTTPSampler.path'>/booking/${id}</stringProp>
+              <boolProp name='HTTPSampler.follow_redirects'>true</boolProp>
+              <boolProp name='HTTPSampler.use_keepalive'>true</boolProp>
+              <boolProp name='HTTPSampler.postBodyRaw'>false</boolProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <ResponseAssertion guiclass='AssertionGui' testclass='ResponseAssertion' testname='Assert allowed codes' enabled='true'>
+                <collectionProp name='Asserion.test_strings'>
+                  <stringProp name='200'>200</stringProp>
+                  <stringProp name='201'>201</stringProp>
+                  <stringProp name='202'>202</stringProp>
+                  <stringProp name='204'>204</stringProp>
+                </collectionProp>
+                <stringProp name='Assertion.test_field'>Assertion.response_code</stringProp>
+                <intProp name='Assertion.test_type'>34</intProp>
+                <boolProp name='Assertion.assume_success'>false</boolProp>
+                <stringProp name='Assertion.custom_message'></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <DurationAssertion guiclass='DurationAssertionGui' testclass='DurationAssertion' testname='Duration Assert 2000ms' enabled='true'>
+                <stringProp name='DurationAssertion.duration'>2000</stringProp>
+              </DurationAssertion>
+              <hashTree/>
+              <UniformRandomTimer guiclass='UniformRandomTimerGui' testclass='UniformRandomTimer' testname='Think Time' enabled='true'>
+                <stringProp name='ConstantTimer.delay'>500</stringProp>
+                <stringProp name='RandomTimer.range'>1000.0</stringProp>
+              </UniformRandomTimer>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
+        </hashTree>
+        <ThroughputController guiclass='ThroughputControllerGui' testclass='ThroughputController' testname='20% Create Operations' enabled='true'>
+          <intProp name='ThroughputController.style'>1</intProp>
+          <boolProp name='ThroughputController.perThread'>false</boolProp>
+          <intProp name='ThroughputController.maxThroughput'>1</intProp>
+          <FloatProperty>
+            <name>ThroughputController.percentThroughput</name>
+            <value>20.0</value>
+            <savedValue>0.0</savedValue>
+          </FloatProperty>
+        </ThroughputController>
+        <hashTree>
+          <TransactionController guiclass='TransactionControllerGui' testclass='TransactionController' testname='TX_POST_Booking' enabled='true'>
+            <boolProp name='TransactionController.parent'>true</boolProp>
+            <boolProp name='TransactionController.includeTimers'>false</boolProp>
+          </TransactionController>
+          <hashTree>
+            <HTTPSamplerProxy guiclass='HttpTestSampleGui' testclass='HTTPSamplerProxy' testname='POST /booking' enabled='true'>
+              <elementProp name='HTTPsampler.Arguments' elementType='Arguments' guiclass='HTTPArgumentsPanel' testclass='Arguments' testname='User Defined Variables'>
+                <collectionProp name='Arguments.arguments'>
+                  <elementProp name='' elementType='HTTPArgument'>
+                    <boolProp name='HTTPArgument.always_encode'>false</boolProp>
+                    <stringProp name='Argument.value'>
+                      { &quot;firstname&quot;: &quot;sample-firstname&quot;,
+                      &quot;lastname&quot;: &quot;sample-lastname&quot;,
+                      &quot;totalprice&quot;: 1, &quot;depositpaid&quot;: false,
+                      &quot;bookingdates&quot;: { &quot;checkin&quot;:
+                      &quot;sample-checkin&quot;, &quot;checkout&quot;:
+                      &quot;sample-checkout&quot; },
+                      &quot;additionalneeds&quot;:
+                      &quot;sample-additionalneeds&quot; }
+                    </stringProp>
+                    <stringProp name='Argument.metadata'></stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+              <stringProp name='HTTPSampler.method'>POST</stringProp>
+              <stringProp name='HTTPSampler.path'>/booking</stringProp>
+              <boolProp name='HTTPSampler.follow_redirects'>true</boolProp>
+              <boolProp name='HTTPSampler.use_keepalive'>true</boolProp>
+              <boolProp name='HTTPSampler.postBodyRaw'>true</boolProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <ResponseAssertion guiclass='AssertionGui' testclass='ResponseAssertion' testname='Assert allowed codes' enabled='true'>
+                <collectionProp name='Asserion.test_strings'>
+                  <stringProp name='200'>200</stringProp>
+                  <stringProp name='201'>201</stringProp>
+                  <stringProp name='202'>202</stringProp>
+                  <stringProp name='204'>204</stringProp>
+                </collectionProp>
+                <stringProp name='Assertion.test_field'>Assertion.response_code</stringProp>
+                <intProp name='Assertion.test_type'>34</intProp>
+                <boolProp name='Assertion.assume_success'>false</boolProp>
+                <stringProp name='Assertion.custom_message'></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <DurationAssertion guiclass='DurationAssertionGui' testclass='DurationAssertion' testname='Duration Assert 5000ms' enabled='true'>
+                <stringProp name='DurationAssertion.duration'>5000</stringProp>
+              </DurationAssertion>
+              <hashTree/>
+              <UniformRandomTimer guiclass='UniformRandomTimerGui' testclass='UniformRandomTimer' testname='Think Time' enabled='true'>
+                <stringProp name='ConstantTimer.delay'>500</stringProp>
+                <stringProp name='RandomTimer.range'>1000.0</stringProp>
+              </UniformRandomTimer>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
+        </hashTree>
+        <ThroughputController guiclass='ThroughputControllerGui' testclass='ThroughputController' testname='10% Update Operations' enabled='true'>
+          <intProp name='ThroughputController.style'>1</intProp>
+          <boolProp name='ThroughputController.perThread'>false</boolProp>
+          <intProp name='ThroughputController.maxThroughput'>1</intProp>
+          <FloatProperty>
+            <name>ThroughputController.percentThroughput</name>
+            <value>10.0</value>
+            <savedValue>0.0</savedValue>
+          </FloatProperty>
+        </ThroughputController>
+        <hashTree>
+          <TransactionController guiclass='TransactionControllerGui' testclass='TransactionController' testname='TX_PUT_Booking_Id' enabled='true'>
+            <boolProp name='TransactionController.parent'>true</boolProp>
+            <boolProp name='TransactionController.includeTimers'>false</boolProp>
+          </TransactionController>
+          <hashTree>
+            <HTTPSamplerProxy guiclass='HttpTestSampleGui' testclass='HTTPSamplerProxy' testname='PUT /booking/{id}' enabled='true'>
+              <elementProp name='HTTPsampler.Arguments' elementType='Arguments' guiclass='HTTPArgumentsPanel' testclass='Arguments' testname='User Defined Variables'>
+                <collectionProp name='Arguments.arguments'>
+                  <elementProp name='' elementType='HTTPArgument'>
+                    <boolProp name='HTTPArgument.always_encode'>false</boolProp>
+                    <stringProp name='Argument.value'>
+                      { &quot;firstname&quot;: &quot;sample-firstname&quot;,
+                      &quot;lastname&quot;: &quot;sample-lastname&quot;,
+                      &quot;totalprice&quot;: 1, &quot;depositpaid&quot;: false,
+                      &quot;bookingdates&quot;: { &quot;checkin&quot;:
+                      &quot;sample-checkin&quot;, &quot;checkout&quot;:
+                      &quot;sample-checkout&quot; },
+                      &quot;additionalneeds&quot;:
+                      &quot;sample-additionalneeds&quot; }
+                    </stringProp>
+                    <stringProp name='Argument.metadata'></stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+              <stringProp name='HTTPSampler.method'>PUT</stringProp>
+              <stringProp name='HTTPSampler.path'>/booking/${id}</stringProp>
+              <boolProp name='HTTPSampler.follow_redirects'>true</boolProp>
+              <boolProp name='HTTPSampler.use_keepalive'>true</boolProp>
+              <boolProp name='HTTPSampler.postBodyRaw'>true</boolProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <ResponseAssertion guiclass='AssertionGui' testclass='ResponseAssertion' testname='Assert allowed codes' enabled='true'>
+                <collectionProp name='Asserion.test_strings'>
+                  <stringProp name='200'>200</stringProp>
+                  <stringProp name='201'>201</stringProp>
+                  <stringProp name='202'>202</stringProp>
+                  <stringProp name='204'>204</stringProp>
+                </collectionProp>
+                <stringProp name='Assertion.test_field'>Assertion.response_code</stringProp>
+                <intProp name='Assertion.test_type'>34</intProp>
+                <boolProp name='Assertion.assume_success'>false</boolProp>
+                <stringProp name='Assertion.custom_message'></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <DurationAssertion guiclass='DurationAssertionGui' testclass='DurationAssertion' testname='Duration Assert 5000ms' enabled='true'>
+                <stringProp name='DurationAssertion.duration'>5000</stringProp>
+              </DurationAssertion>
+              <hashTree/>
+              <UniformRandomTimer guiclass='UniformRandomTimerGui' testclass='UniformRandomTimer' testname='Think Time' enabled='true'>
+                <stringProp name='ConstantTimer.delay'>500</stringProp>
+                <stringProp name='RandomTimer.range'>1000.0</stringProp>
+              </UniformRandomTimer>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
+          <TransactionController guiclass='TransactionControllerGui' testclass='TransactionController' testname='TX_PATCH_Booking_Id' enabled='true'>
+            <boolProp name='TransactionController.parent'>true</boolProp>
+            <boolProp name='TransactionController.includeTimers'>false</boolProp>
+          </TransactionController>
+          <hashTree>
+            <HTTPSamplerProxy guiclass='HttpTestSampleGui' testclass='HTTPSamplerProxy' testname='PATCH /booking/{id}' enabled='true'>
+              <elementProp name='HTTPsampler.Arguments' elementType='Arguments' guiclass='HTTPArgumentsPanel' testclass='Arguments' testname='User Defined Variables'>
+                <collectionProp name='Arguments.arguments'>
+                  <elementProp name='' elementType='HTTPArgument'>
+                    <boolProp name='HTTPArgument.always_encode'>false</boolProp>
+                    <stringProp name='Argument.value'>
+                      { &quot;firstname&quot;: &quot;sample-firstname&quot;,
+                      &quot;lastname&quot;: &quot;sample-lastname&quot;,
+                      &quot;totalprice&quot;: 1, &quot;depositpaid&quot;: false,
+                      &quot;bookingdates&quot;: { &quot;checkin&quot;:
+                      &quot;sample-checkin&quot;, &quot;checkout&quot;:
+                      &quot;sample-checkout&quot; },
+                      &quot;additionalneeds&quot;:
+                      &quot;sample-additionalneeds&quot; }
+                    </stringProp>
+                    <stringProp name='Argument.metadata'></stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+              <stringProp name='HTTPSampler.method'>PATCH</stringProp>
+              <stringProp name='HTTPSampler.path'>/booking/${id}</stringProp>
+              <boolProp name='HTTPSampler.follow_redirects'>true</boolProp>
+              <boolProp name='HTTPSampler.use_keepalive'>true</boolProp>
+              <boolProp name='HTTPSampler.postBodyRaw'>true</boolProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <ResponseAssertion guiclass='AssertionGui' testclass='ResponseAssertion' testname='Assert allowed codes' enabled='true'>
+                <collectionProp name='Asserion.test_strings'>
+                  <stringProp name='200'>200</stringProp>
+                  <stringProp name='201'>201</stringProp>
+                  <stringProp name='202'>202</stringProp>
+                  <stringProp name='204'>204</stringProp>
+                </collectionProp>
+                <stringProp name='Assertion.test_field'>Assertion.response_code</stringProp>
+                <intProp name='Assertion.test_type'>34</intProp>
+                <boolProp name='Assertion.assume_success'>false</boolProp>
+                <stringProp name='Assertion.custom_message'></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <DurationAssertion guiclass='DurationAssertionGui' testclass='DurationAssertion' testname='Duration Assert 5000ms' enabled='true'>
+                <stringProp name='DurationAssertion.duration'>5000</stringProp>
+              </DurationAssertion>
+              <hashTree/>
+              <UniformRandomTimer guiclass='UniformRandomTimerGui' testclass='UniformRandomTimer' testname='Think Time' enabled='true'>
+                <stringProp name='ConstantTimer.delay'>500</stringProp>
+                <stringProp name='RandomTimer.range'>1000.0</stringProp>
+              </UniformRandomTimer>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
+        </hashTree>
+        <ThroughputController guiclass='ThroughputControllerGui' testclass='ThroughputController' testname='5% Delete Operations' enabled='true'>
+          <intProp name='ThroughputController.style'>1</intProp>
+          <boolProp name='ThroughputController.perThread'>false</boolProp>
+          <intProp name='ThroughputController.maxThroughput'>1</intProp>
+          <FloatProperty>
+            <name>ThroughputController.percentThroughput</name>
+            <value>5.0</value>
+            <savedValue>0.0</savedValue>
+          </FloatProperty>
+        </ThroughputController>
+        <hashTree>
+          <TransactionController guiclass='TransactionControllerGui' testclass='TransactionController' testname='TX_DELETE_Booking_Id' enabled='true'>
+            <boolProp name='TransactionController.parent'>true</boolProp>
+            <boolProp name='TransactionController.includeTimers'>false</boolProp>
+          </TransactionController>
+          <hashTree>
+            <HTTPSamplerProxy guiclass='HttpTestSampleGui' testclass='HTTPSamplerProxy' testname='DELETE /booking/{id}' enabled='true'>
+              <elementProp name='HTTPsampler.Arguments' elementType='Arguments' guiclass='HTTPArgumentsPanel' testclass='Arguments' testname='User Defined Variables'>
+                <collectionProp name='Arguments.arguments'/>
+              </elementProp>
+              <stringProp name='HTTPSampler.method'>DELETE</stringProp>
+              <stringProp name='HTTPSampler.path'>/booking/${id}</stringProp>
+              <boolProp name='HTTPSampler.follow_redirects'>true</boolProp>
+              <boolProp name='HTTPSampler.use_keepalive'>true</boolProp>
+              <boolProp name='HTTPSampler.postBodyRaw'>false</boolProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <ResponseAssertion guiclass='AssertionGui' testclass='ResponseAssertion' testname='Assert allowed codes' enabled='true'>
+                <collectionProp name='Asserion.test_strings'>
+                  <stringProp name='200'>200</stringProp>
+                  <stringProp name='201'>201</stringProp>
+                  <stringProp name='202'>202</stringProp>
+                  <stringProp name='204'>204</stringProp>
+                </collectionProp>
+                <stringProp name='Assertion.test_field'>Assertion.response_code</stringProp>
+                <intProp name='Assertion.test_type'>34</intProp>
+                <boolProp name='Assertion.assume_success'>false</boolProp>
+                <stringProp name='Assertion.custom_message'></stringProp>
+              </ResponseAssertion>
+              <hashTree/>
+              <DurationAssertion guiclass='DurationAssertionGui' testclass='DurationAssertion' testname='Duration Assert 3000ms' enabled='true'>
+                <stringProp name='DurationAssertion.duration'>3000</stringProp>
+              </DurationAssertion>
+              <hashTree/>
+              <UniformRandomTimer guiclass='UniformRandomTimerGui' testclass='UniformRandomTimer' testname='Think Time' enabled='true'>
+                <stringProp name='ConstantTimer.delay'>500</stringProp>
+                <stringProp name='RandomTimer.range'>1000.0</stringProp>
+              </UniformRandomTimer>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
+        </hashTree>
+      </hashTree>
+      <ResultCollector guiclass='ViewResultsFullVisualizer' testclass='ResultCollector' testname='View Results Tree' enabled='true'>
+        <boolProp name='ResultCollector.error_logging'>false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class='SampleSaveConfiguration'>
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name='filename'>results/${SCENARIO_ID}/debug.jtl</stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResultCollector guiclass='SummaryReport' testclass='ResultCollector' testname='Summary Report' enabled='true'>
+        <boolProp name='ResultCollector.error_logging'>false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class='SampleSaveConfiguration'>
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name='filename'>results/${SCENARIO_ID}/summary.csv</stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ResultCollector guiclass='StatVisualizer' testclass='ResultCollector' testname='Aggregate Report' enabled='true'>
+        <boolProp name='ResultCollector.error_logging'>false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class='SampleSaveConfiguration'>
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name='filename'>results/${SCENARIO_ID}/aggregate.csv</stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <kg.apc.jmeter.vizualizers.CorrectedResultCollector guiclass='kg.apc.jmeter.vizualizers.ResponseTimesOverTimeGui' testclass='kg.apc.jmeter.vizualizers.CorrectedResultCollector' testname='jp@gc - Response Times Over Time' enabled='true'>
+        <boolProp name='ResultCollector.error_logging'>false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class='SampleSaveConfiguration'>
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name='filename'>results/${SCENARIO_ID}/response-times.jtl</stringProp>
+        <longProp name='interval_grouping'>500</longProp>
+        <boolProp name='graph_aggregated'>false</boolProp>
+        <stringProp name='include_sample_labels'></stringProp>
+        <stringProp name='exclude_sample_labels'></stringProp>
+        <stringProp name='start_offset'></stringProp>
+        <stringProp name='end_offset'></stringProp>
+        <boolProp name='include_checkbox_state'>false</boolProp>
+        <boolProp name='exclude_checkbox_state'>false</boolProp>
+      </kg.apc.jmeter.vizualizers.CorrectedResultCollector>
+      <hashTree/>
+      <kg.apc.jmeter.vizualizers.CorrectedResultCollector guiclass='kg.apc.jmeter.vizualizers.ThreadsStateOverTimeGui' testclass='kg.apc.jmeter.vizualizers.CorrectedResultCollector' testname='jp@gc - Active Threads Over Time' enabled='true'>
+        <boolProp name='ResultCollector.error_logging'>false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class='SampleSaveConfiguration'>
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name='filename'>results/${SCENARIO_ID}/active-threads.jtl</stringProp>
+        <longProp name='interval_grouping'>500</longProp>
+        <boolProp name='graph_aggregated'>false</boolProp>
+        <stringProp name='include_sample_labels'></stringProp>
+        <stringProp name='exclude_sample_labels'></stringProp>
+        <stringProp name='start_offset'></stringProp>
+        <stringProp name='end_offset'></stringProp>
+        <boolProp name='include_checkbox_state'>false</boolProp>
+        <boolProp name='exclude_checkbox_state'>false</boolProp>
+      </kg.apc.jmeter.vizualizers.CorrectedResultCollector>
+      <hashTree/>
+      <kg.apc.jmeter.vizualizers.CorrectedResultCollector guiclass='kg.apc.jmeter.vizualizers.TransactionsPerSecondGui' testclass='kg.apc.jmeter.vizualizers.CorrectedResultCollector' testname='jp@gc - Transactions per Second' enabled='true'>
+        <boolProp name='ResultCollector.error_logging'>false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class='SampleSaveConfiguration'>
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name='filename'>results/${SCENARIO_ID}/tps.jtl</stringProp>
+        <longProp name='interval_grouping'>1000</longProp>
+        <boolProp name='graph_aggregated'>false</boolProp>
+        <stringProp name='include_sample_labels'></stringProp>
+        <stringProp name='exclude_sample_labels'></stringProp>
+        <stringProp name='start_offset'></stringProp>
+        <stringProp name='end_offset'></stringProp>
+        <boolProp name='include_checkbox_state'>false</boolProp>
+        <boolProp name='exclude_checkbox_state'>false</boolProp>
+      </kg.apc.jmeter.vizualizers.CorrectedResultCollector>
+      <hashTree/>
+      <kg.apc.jmeter.vizualizers.CorrectedResultCollector guiclass='kg.apc.jmeter.vizualizers.ResponseCodesPerSecondGui' testclass='kg.apc.jmeter.vizualizers.CorrectedResultCollector' testname='jp@gc - Response Codes per Second' enabled='false'>
+        <boolProp name='ResultCollector.error_logging'>false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class='SampleSaveConfiguration'>
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name='filename'>results/${SCENARIO_ID}/response-codes.jtl</stringProp>
+        <boolProp name='graph_aggregated'>false</boolProp>
+        <stringProp name='include_sample_labels'></stringProp>
+        <stringProp name='exclude_sample_labels'></stringProp>
+        <stringProp name='start_offset'></stringProp>
+        <stringProp name='end_offset'></stringProp>
+        <boolProp name='include_checkbox_state'>false</boolProp>
+        <boolProp name='exclude_checkbox_state'>false</boolProp>
+      </kg.apc.jmeter.vizualizers.CorrectedResultCollector>
+      <hashTree/>
+      <kg.apc.jmeter.vizualizers.CorrectedResultCollector guiclass='kg.apc.jmeter.vizualizers.SynthesisReportGui' testclass='kg.apc.jmeter.vizualizers.CorrectedResultCollector' testname='jp@gc - Synthesis Report' enabled='true'>
+        <boolProp name='ResultCollector.error_logging'>false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class='SampleSaveConfiguration'>
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name='filename'>results/${SCENARIO_ID}/synthesis.csv</stringProp>
+        <longProp name='interval_grouping'>500</longProp>
+        <boolProp name='graph_aggregated'>false</boolProp>
+        <stringProp name='include_sample_labels'></stringProp>
+        <stringProp name='exclude_sample_labels'></stringProp>
+        <stringProp name='start_offset'></stringProp>
+        <stringProp name='end_offset'></stringProp>
+        <boolProp name='include_checkbox_state'>false</boolProp>
+        <boolProp name='exclude_checkbox_state'>false</boolProp>
+      </kg.apc.jmeter.vizualizers.CorrectedResultCollector>
+      <hashTree/>
+      <BackendListener guiclass='BackendListenerGui' testclass='BackendListener' testname='InfluxDB Backend Listener' enabled='true'>
+        <elementProp name='arguments' elementType='Arguments'>
+          <collectionProp name='Arguments.arguments'>
+            <elementProp name='influxdbMetricsSender' elementType='Argument'>
+              <stringProp name='Argument.name'>influxdbMetricsSender</stringProp>
+              <stringProp name='Argument.value'>org.apache.jmeter.visualizers.backend.influxdb.HttpMetricsSender</stringProp>
+              <stringProp name='Argument.metadata'>=</stringProp>
+            </elementProp>
+            <elementProp name='influxdbUrl' elementType='Argument'>
+              <stringProp name='Argument.name'>influxdbUrl</stringProp>
+              <stringProp name='Argument.value'>http://${__P(influxdb.host,localhost)}:8086/write?db=jmeter</stringProp>
+              <stringProp name='Argument.metadata'>=</stringProp>
+            </elementProp>
+            <elementProp name='application' elementType='Argument'>
+              <stringProp name='Argument.name'>application</stringProp>
+              <stringProp name='Argument.value'>restful-booker-${SCENARIO_ID}</stringProp>
+              <stringProp name='Argument.metadata'>=</stringProp>
+            </elementProp>
+            <elementProp name='measurement' elementType='Argument'>
+              <stringProp name='Argument.name'>measurement</stringProp>
+              <stringProp name='Argument.value'>jmeter</stringProp>
+              <stringProp name='Argument.metadata'>=</stringProp>
+            </elementProp>
+            <elementProp name='summaryOnly' elementType='Argument'>
+              <stringProp name='Argument.name'>summaryOnly</stringProp>
+              <stringProp name='Argument.value'>false</stringProp>
+              <stringProp name='Argument.metadata'>=</stringProp>
+            </elementProp>
+            <elementProp name='samplersRegex' elementType='Argument'>
+              <stringProp name='Argument.name'>samplersRegex</stringProp>
+              <stringProp name='Argument.value'>.*</stringProp>
+              <stringProp name='Argument.metadata'>=</stringProp>
+            </elementProp>
+            <elementProp name='percentiles' elementType='Argument'>
+              <stringProp name='Argument.name'>percentiles</stringProp>
+              <stringProp name='Argument.value'>90;95;99</stringProp>
+              <stringProp name='Argument.metadata'>=</stringProp>
+            </elementProp>
+            <elementProp name='testTitle' elementType='Argument'>
+              <stringProp name='Argument.name'>testTitle</stringProp>
+              <stringProp name='Argument.value'>Test name</stringProp>
+              <stringProp name='Argument.metadata'>=</stringProp>
+            </elementProp>
+            <elementProp name='eventTags' elementType='Argument'>
+              <stringProp name='Argument.name'>eventTags</stringProp>
+              <stringProp name='Argument.value'></stringProp>
+              <stringProp name='Argument.metadata'>=</stringProp>
+            </elementProp>
+          </collectionProp>
+        </elementProp>
+        <stringProp name='classname'>org.apache.jmeter.visualizers.backend.influxdb.InfluxdbBackendListenerClient</stringProp>
+      </BackendListener>
+      <hashTree/>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

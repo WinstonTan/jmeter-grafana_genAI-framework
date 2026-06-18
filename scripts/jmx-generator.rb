@@ -6,6 +6,7 @@ require 'fileutils'
 require 'pathname'
 require 'rexml/document'
 require 'rexml/formatters/pretty'
+require 'uri'
 
 PROJECT_ROOT = File.expand_path('..', __dir__)
 LISTENER_LABELS = {
@@ -208,6 +209,24 @@ def add_header_manager(hash_tree)
 end
 
 
+def add_custom_header_manager(hash_tree, testname, headers)
+  return if headers.nil? || headers.empty?
+
+  element, = add_component(hash_tree, 'HeaderManager', {
+                             'guiclass' => 'HeaderPanel',
+                             'testclass' => 'HeaderManager',
+                             'testname' => testname,
+                             'enabled' => 'true'
+                           })
+  collection = element.add_element('collectionProp', { 'name' => 'HeaderManager.headers' })
+  headers.each do |name, value|
+    header = collection.add_element('elementProp', { 'name' => name, 'elementType' => 'Header' })
+    add_string_prop(header, 'Header.name', name)
+    add_string_prop(header, 'Header.value', value)
+  end
+end
+
+
 def add_cookie_manager(hash_tree)
   element, = add_component(hash_tree, 'CookieManager', {
                              'guiclass' => 'CookiePanel',
@@ -336,6 +355,149 @@ def add_json_post_processors(hash_tree, tx_cfg)
 end
 
 
+def normalize_auth_config(raw_auth)
+  auth = raw_auth.is_a?(Hash) ? raw_auth.dup : { 'type' => raw_auth }
+  type = (auth['type'] || auth['mode'] || 'none').to_s.strip.downcase.gsub(/[_\s]+/, ' ')
+
+  case type
+  when '', 'none'
+    { 'type' => 'none' }
+  when 'basic'
+    {
+      'type' => 'basic',
+      'username' => auth['username'] || '${__P(api.username,admin)}',
+      'password' => auth['password'] || '${__P(api.password,password123)}'
+    }
+  when 'bearer'
+    {
+      'type' => 'bearer',
+      'token' => auth['token'],
+      'token_variable' => auth['token_variable']
+    }.reject { |_key, value| value.nil? }
+  when 'api key', 'api_key'
+    {
+      'type' => 'api_key',
+      'header' => auth['header'] || 'X-API-Key',
+      'value' => auth['value'] || '${__P(api.key,)}'
+    }
+  when 'basic & bearer', 'basic + bearer', 'basic and bearer', 'basic bearer', 'chained'
+    {
+      'type' => 'chained',
+      'token_acquisition' => {
+        'type' => auth.dig('token_acquisition', 'type') || 'basic',
+        'endpoint' => auth.dig('token_acquisition', 'endpoint') || '/auth',
+        'method' => auth.dig('token_acquisition', 'method') || 'POST',
+        'username' => auth.dig('token_acquisition', 'username') || '${__P(api.username,admin)}',
+        'password' => auth.dig('token_acquisition', 'password') || '${__P(api.password,password123)}',
+        'extract' => {
+          'from' => auth.dig('token_acquisition', 'extract', 'from') || 'json',
+          'field' => auth.dig('token_acquisition', 'extract', 'field') || '$.token',
+          'variable' => auth.dig('token_acquisition', 'extract', 'variable') || 'token'
+        }
+      },
+      'request_auth' => {
+        'type' => auth.dig('request_auth', 'type') || 'bearer',
+        'token_variable' => auth.dig('request_auth', 'token_variable') || auth.dig('token_acquisition', 'extract', 'variable') || 'token',
+        'token' => auth.dig('request_auth', 'token')
+      }.reject { |_key, value| value.nil? }
+    }
+  when 'composite'
+    {
+      'type' => 'composite',
+      'request_auth' => {
+        'basic' => {
+          'username' => auth.dig('request_auth', 'basic', 'username') || '${__P(api.username,admin)}',
+          'password' => auth.dig('request_auth', 'basic', 'password') || '${__P(api.password,password123)}'
+        },
+        'bearer' => {
+          'header' => auth.dig('request_auth', 'bearer', 'header') || 'X-Bearer-Token',
+          'token' => auth.dig('request_auth', 'bearer', 'token') || '${__P(api.token,)}',
+          'token_variable' => auth.dig('request_auth', 'bearer', 'token_variable')
+        }.reject { |_key, value| value.nil? }
+      }
+    }
+  else
+    { 'type' => type.tr(' ', '_') }
+  end
+end
+
+
+def basic_authorization_value(username, password)
+  "Basic ${__base64Encode(#{username}:#{password})}"
+end
+
+
+def bearer_authorization_value(auth_cfg)
+  return "Bearer ${#{auth_cfg['token_variable']}}" if auth_cfg['token_variable']
+  return "Bearer #{auth_cfg['token']}" if auth_cfg['token']
+
+  'Bearer ${__P(api.token,)}'
+end
+
+
+def auth_token_transaction?(tx_cfg, auth_cfg)
+  return false unless auth_cfg['type'] == 'chained'
+
+  sampler = tx_cfg['sampler'] || {}
+  sampler['path'].to_s == auth_cfg.dig('token_acquisition', 'endpoint').to_s &&
+    sampler['method'].to_s.upcase == auth_cfg.dig('token_acquisition', 'method').to_s.upcase
+end
+
+
+def add_auth_json_extractor(hash_tree, auth_cfg)
+  extract_cfg = auth_cfg.dig('token_acquisition', 'extract') || {}
+  return unless extract_cfg['from'].to_s == 'json'
+
+  element, = add_component(hash_tree, 'JSONPostProcessor', {
+                             'guiclass' => 'JSONPostProcessorGui',
+                             'testclass' => 'JSONPostProcessor',
+                             'testname' => "Extract #{extract_cfg['variable'] || 'token'}"
+                           })
+  add_string_prop(element, 'JSONPostProcessor.referenceNames', extract_cfg['variable'] || 'token')
+  add_string_prop(element, 'JSONPostProcessor.jsonPathExprs', extract_cfg['field'] || '$.token')
+  add_string_prop(element, 'JSONPostProcessor.match_numbers', 1)
+  add_string_prop(element, 'JSONPostProcessor.defaultValues', '')
+end
+
+
+def add_auth_elements(hash_tree, tx_cfg, auth_cfg)
+  case auth_cfg['type']
+  when 'basic'
+    add_custom_header_manager(hash_tree, 'Basic Auth Header', {
+      'Authorization' => basic_authorization_value(auth_cfg['username'], auth_cfg['password'])
+    })
+  when 'bearer'
+    add_custom_header_manager(hash_tree, 'Bearer Auth Header', {
+      'Authorization' => bearer_authorization_value(auth_cfg)
+    })
+  when 'api_key'
+    add_custom_header_manager(hash_tree, 'API Key Header', {
+      auth_cfg['header'] => auth_cfg['value']
+    })
+  when 'composite'
+    basic_cfg = auth_cfg.dig('request_auth', 'basic') || {}
+    bearer_cfg = auth_cfg.dig('request_auth', 'bearer') || {}
+    add_custom_header_manager(hash_tree, 'Composite Auth Headers', {
+      'Authorization' => basic_authorization_value(basic_cfg['username'], basic_cfg['password']),
+      (bearer_cfg['header'] || 'X-Bearer-Token') => bearer_authorization_value(bearer_cfg)
+    })
+  when 'chained'
+    if auth_token_transaction?(tx_cfg, auth_cfg)
+      if auth_cfg.dig('token_acquisition', 'type') == 'basic'
+        add_custom_header_manager(hash_tree, 'Token Request Basic Auth', {
+          'Authorization' => basic_authorization_value(auth_cfg.dig('token_acquisition', 'username'), auth_cfg.dig('token_acquisition', 'password'))
+        })
+      end
+      add_auth_json_extractor(hash_tree, auth_cfg)
+    else
+      add_custom_header_manager(hash_tree, 'Bearer Auth Header', {
+        'Authorization' => bearer_authorization_value(auth_cfg['request_auth'] || {})
+      })
+    end
+  end
+end
+
+
 def add_uniform_timer(hash_tree, tx_cfg, scenario_key, think_time_profiles)
   timer_cfg = tx_cfg.dig('timers', scenario_key) || think_time_profiles[scenario_key] || think_time_profiles['baseline'] || { 'constant_ms' => 500, 'random_max_ms' => 1000 }
   element, = add_component(hash_tree, 'UniformRandomTimer', {
@@ -349,7 +511,7 @@ def add_uniform_timer(hash_tree, tx_cfg, scenario_key, think_time_profiles)
 end
 
 
-def add_transaction(hash_tree, tx_cfg, scenario_key, think_time_profiles)
+def add_transaction(hash_tree, tx_cfg, scenario_key, think_time_profiles, auth_cfg)
   controller, controller_hash = add_component(hash_tree, 'TransactionController', {
                                                 'guiclass' => 'TransactionControllerGui',
                                                 'testclass' => 'TransactionController',
@@ -374,6 +536,7 @@ def add_transaction(hash_tree, tx_cfg, scenario_key, think_time_profiles)
   add_bool_prop(sampler, 'HTTPSampler.use_keepalive', true)
   add_bool_prop(sampler, 'HTTPSampler.postBodyRaw', sampler_cfg['post_body_raw'])
 
+  add_auth_elements(sampler_hash, tx_cfg, auth_cfg)
   add_response_assertion(sampler_hash, tx_cfg, scenario_key)
   add_duration_assertion(sampler_hash, tx_cfg, scenario_key)
   add_json_post_processors(sampler_hash, tx_cfg)
@@ -387,17 +550,17 @@ def active_transaction?(tx_cfg, scenario_id)
 end
 
 
-def add_prelude_transactions(hash_tree, transaction_map, prelude_ids, scenario_id, scenario_key, think_time_profiles)
+def add_prelude_transactions(hash_tree, transaction_map, prelude_ids, scenario_id, scenario_key, think_time_profiles, auth_cfg)
   prelude_ids.each do |tx_id|
     tx_cfg = transaction_map[tx_id]
     next if tx_cfg.nil? || !active_transaction?(tx_cfg, scenario_id)
 
-    add_transaction(hash_tree, tx_cfg, scenario_key, think_time_profiles)
+    add_transaction(hash_tree, tx_cfg, scenario_key, think_time_profiles, auth_cfg)
   end
 end
 
 
-def add_group_transactions(hash_tree, traffic_group, tx_ids, transaction_map, scenario_id, scenario_key, think_time_profiles)
+def add_group_transactions(hash_tree, traffic_group, tx_ids, transaction_map, scenario_id, scenario_key, think_time_profiles, auth_cfg)
   return if Array(tx_ids).empty?
 
   controller, controller_hash = add_component(hash_tree, 'ThroughputController', {
@@ -415,7 +578,7 @@ def add_group_transactions(hash_tree, traffic_group, tx_ids, transaction_map, sc
     tx_cfg = transaction_map[tx_id]
     next if tx_cfg.nil? || !active_transaction?(tx_cfg, scenario_id)
 
-    add_transaction(controller_hash, tx_cfg, scenario_key, think_time_profiles)
+    add_transaction(controller_hash, tx_cfg, scenario_key, think_time_profiles, auth_cfg)
   end
 end
 
@@ -483,6 +646,7 @@ end
 
 def generate_plan(config, scenario_id, scenario_cfg)
   runtime = config['runtime'] || {}
+  auth_cfg = normalize_auth_config(config.dig('sut', 'auth') || { 'type' => 'none' })
   transaction_map = runtime['transactions'] || {}
   journeys = runtime['journeys'] || {}
   journey = journeys['standard_iteration'] || { 'prelude' => [], 'scenario_group_members' => {} }
@@ -513,11 +677,11 @@ def generate_plan(config, scenario_id, scenario_cfg)
   add_cookie_manager(tg_hash)
   add_cache_manager(tg_hash)
   Array(runtime['data_sources']).each { |data_source| add_csv_data_set(tg_hash, data_source) }
-  add_prelude_transactions(tg_hash, transaction_map, Array(journey['prelude']), scenario_id, scenario_key, think_time_profiles)
+  add_prelude_transactions(tg_hash, transaction_map, Array(journey['prelude']), scenario_id, scenario_key, think_time_profiles, auth_cfg)
 
   members = journey.dig('scenario_group_members', scenario_key) || {}
   traffic_groups.each do |traffic_group|
-    add_group_transactions(tg_hash, traffic_group, members[traffic_group['id']], transaction_map, scenario_id, scenario_key, think_time_profiles)
+    add_group_transactions(tg_hash, traffic_group, members[traffic_group['id']], transaction_map, scenario_id, scenario_key, think_time_profiles, auth_cfg)
   end
 
   listener_defs.each do |listener_key, listener_cfg|
